@@ -157,6 +157,8 @@ ul, ol { margin: 0; padding: 0; }
   max-width: 1080px; margin: 0 auto; padding: var(--s6) var(--s5); overflow: hidden; box-shadow: 0 30px 80px rgb(0 0 0 / 0.35); }
 @media (min-width: 600px) { .order { padding: var(--s7) var(--s7) var(--s6); } }
 .order__mark { position: absolute; right: -7%; top: 50%; width: 46%; aspect-ratio: 1; transform: translateY(-50%) rotate(-8deg); opacity: 0.05; pointer-events: none; }
+/* 대각선 워터마크: 문서 전체에 비스듬히 반복, 글 아래에 깔린다 */
+.order__wm { position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='300'%3E%3Cg fill='%23e6eef5' font-family='Malgun Gothic, Apple SD Gothic Neo, Pretendard, sans-serif' font-size='20' font-weight='700' letter-spacing='2' text-anchor='middle'%3E%3Ctext x='125' y='85' transform='rotate%28-30 125 85%29'%3E%EC%83%81%EC%82%AC %EC%84%9C%EC%98%81%EC%A3%BC 2040-11-11%3C/text%3E%3Ctext x='375' y='235' transform='rotate%28-30 375 235%29'%3E%EC%83%81%EC%82%AC %EC%84%9C%EC%98%81%EC%A3%BC 2040-11-11%3C/text%3E%3C/g%3E%3C/svg%3E") 0 0 / 500px 300px repeat; opacity: 0.08; pointer-events: none; user-select: none; }
 .order__head, .order__title, .order__grid, .order__sign { position: relative; }
 .order__head { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); padding-bottom: var(--s4); border-bottom: 1px dashed var(--line-2); }
 .order__stamp { display: inline-block; margin: 0; padding: 3px var(--s3); border: 2px solid var(--ember); outline: 1px solid rgb(255 138 85 / 0.45); outline-offset: 3px; color: var(--ember); font-size: var(--fs-15); font-weight: 800; letter-spacing: 0.1em; transform: rotate(-3deg); text-shadow: 0 0 12px rgb(255 138 85 / 0.35); }
