@@ -72,7 +72,38 @@
 
 <main id="main">
 
-<!-- 첫 화면 (페이지 1) -->
+<!-- 이야기 -->
+<section class="section" id="story" aria-labelledby="story-title">
+  <div class="wrap">
+    <div class="page story">
+      <div class="reveal">
+        <p class="hud">이야기</p>
+        <h2 class="h2" id="story-title">200년 만에 다시 모인 러다이트</h2>
+        <ol class="chapters">
+          <li><span class="chapters__when num">1811</span><div><h3>망치를 든 직공들</h3><p>영국 노팅엄의 직물 공장에 기계가 들어와 일자리를 빼앗자, 직공들은 밤마다 망치를 들고 기계를 부쉈습니다. 사람들은 그들을 러다이트라고 불렀습니다.</p></div></li>
+          <li><span class="chapters__when">지금</span><div><h3>꺼지지 않는 행성</h3><p>인구 80억, 전력망 가동률 100%. 사무실의 문서와 공장의 라인, 도시의 신호등까지 AI가 돌립니다. 데이터센터의 불빛 때문에 지구의 밤은 한 번도 어두워진 적이 없습니다.</p></div></li>
+          <li><span class="chapters__when">오늘 밤</span><div><h3>네오 러다이트</h3><p>그 후예들이 다시 모였습니다. 이번에는 망치 대신 플러그를 뽑습니다. 시작은 사무실 책상 아래 멀티탭이지만, 언젠가는 해저 광케이블과 저궤도 위성까지 손이 닿을 것입니다.</p></div></li>
+          <li><span class="chapters__when">당신</span><div><h3>작전 지휘관</h3><p>흩어진 활동가를 모으고, 시설을 늘리고, 거점을 하나씩 점령하세요. 목표는 하나, 지구의 마지막 불빛입니다.</p></div></li>
+        </ol>
+      </div>
+      <aside class="order cf reveal" aria-labelledby="order-title">
+        <p class="order__stamp">기밀 · 작전 지휘관 열람용</p>
+        <h3 id="order-title">작전 명령서 <span class="num">No.1811</span></h3>
+        <dl>
+          <div><dt>작전명</dt><dd>마지막 불빛</dd></div>
+          <div><dt>목표</dt><dd>누적 차단량 <span class="num">1 PW</span>(10<sup>15</sup> W), 지구 차단율 <span class="num">100%</span></dd></div>
+          <div><dt>수단</dt><dd>방해 시설 12종, 지역 작전, 거점 점령전</dd></div>
+          <div><dt>거점</dt><dd>동부 도시권부터 오세아니아 항만까지 <span class="num">10</span>곳</dd></div>
+          <div><dt>보급</dt><dd>대정전 때마다 모이는 러다이트 신념</dd></div>
+          <div><dt>주의</dt><dd>AI는 휴전을 제안할 것이다. 조건은 ‘지금 멈추는 것’ 하나.</dd></div>
+        </dl>
+        <p class="order__sign">읽은 뒤 종이로만 보관할 것. 디지털 사본 금지.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- 첫 화면 -->
 <section class="hero page" aria-labelledby="hero-title">
   <div class="wrap hero__grid">
     <div>
@@ -110,37 +141,6 @@
       </ul>
     </div>
   </section>
-</section>
-
-<!-- 이야기 -->
-<section class="section" id="story" aria-labelledby="story-title">
-  <div class="wrap">
-    <div class="page story">
-      <div class="reveal">
-        <p class="hud">이야기</p>
-        <h2 class="h2" id="story-title">200년 만에 다시 모인 러다이트</h2>
-        <ol class="chapters">
-          <li><span class="chapters__when num">1811</span><div><h3>망치를 든 직공들</h3><p>영국 노팅엄의 직물 공장에 기계가 들어와 일자리를 빼앗자, 직공들은 밤마다 망치를 들고 기계를 부쉈습니다. 사람들은 그들을 러다이트라고 불렀습니다.</p></div></li>
-          <li><span class="chapters__when">지금</span><div><h3>꺼지지 않는 행성</h3><p>인구 80억, 전력망 가동률 100%. 사무실의 문서와 공장의 라인, 도시의 신호등까지 AI가 돌립니다. 데이터센터의 불빛 때문에 지구의 밤은 한 번도 어두워진 적이 없습니다.</p></div></li>
-          <li><span class="chapters__when">오늘 밤</span><div><h3>네오 러다이트</h3><p>그 후예들이 다시 모였습니다. 이번에는 망치 대신 플러그를 뽑습니다. 시작은 사무실 책상 아래 멀티탭이지만, 언젠가는 해저 광케이블과 저궤도 위성까지 손이 닿을 것입니다.</p></div></li>
-          <li><span class="chapters__when">당신</span><div><h3>작전 지휘관</h3><p>흩어진 활동가를 모으고, 시설을 늘리고, 거점을 하나씩 점령하세요. 목표는 하나, 지구의 마지막 불빛입니다.</p></div></li>
-        </ol>
-      </div>
-      <aside class="order cf reveal" aria-labelledby="order-title">
-        <p class="order__stamp">기밀 · 작전 지휘관 열람용</p>
-        <h3 id="order-title">작전 명령서 <span class="num">No.1811</span></h3>
-        <dl>
-          <div><dt>작전명</dt><dd>마지막 불빛</dd></div>
-          <div><dt>목표</dt><dd>누적 차단량 <span class="num">1 PW</span>(10<sup>15</sup> W), 지구 차단율 <span class="num">100%</span></dd></div>
-          <div><dt>수단</dt><dd>방해 시설 12종, 지역 작전, 거점 점령전</dd></div>
-          <div><dt>거점</dt><dd>동부 도시권부터 오세아니아 항만까지 <span class="num">10</span>곳</dd></div>
-          <div><dt>보급</dt><dd>대정전 때마다 모이는 러다이트 신념</dd></div>
-          <div><dt>주의</dt><dd>AI는 휴전을 제안할 것이다. 조건은 ‘지금 멈추는 것’ 하나.</dd></div>
-        </dl>
-        <p class="order__sign">읽은 뒤 종이로만 보관할 것. 디지털 사본 금지.</p>
-      </aside>
-    </div>
-  </div>
 </section>
 
 <!-- 꺼져 가는 지구 -->
