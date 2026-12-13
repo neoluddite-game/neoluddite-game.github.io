@@ -155,17 +155,74 @@
     });
   }
 
-  // 페이지 넘기기: ← → 키와 오른쪽 아래 화살표 단추로 섹션(페이지) 머리를 하나씩 오간다.
-  // →는 다음 섹션 머리, ←는 지금 섹션 머리(이미 머리면 이전 섹션). 섹션 안에서 조금씩 내리는 건 ↑↓·PageUp·PageDown·휠 그대로.
+  // 페이지 넘기기: ← → 키와 오른쪽 아래 화살표 단추로 한 화면씩 넘긴다.
+  // 섹션마다 첫 화면에서 시작하고, 한 화면에 다 안 들어가는 섹션은 잘린 카드·묶음의 머리에 맞춰 나눠 넘긴다.
+  // 그래서 화면 아래에 잘려 안 보이던 내용을 건너뛰지 않는다. ↑↓·PageUp·PageDown·휠은 원래대로 조금씩 내려간다.
   var pages = Array.prototype.slice.call(document.querySelectorAll('main > section:not(.stats)'));
   var pager = document.querySelector('.pager');
   if (pages.length > 1) {
+    var LEAF = 'h1,h2,h3,p,li,dt,dd,summary,img,video,figcaption,button,a.btn';
+    var LEAF_IN_MAIN = LEAF.split(',').map(function (s) { return 'main ' + s; }).join(',');
+    var HEAD_GAP = 40, GAP = 24, TOL = 6, OVERLAP = 64;
     var pend = null, pendFrom = 0, pendUntil = 0, pTick = 0;
     var headH = function () { return top.offsetHeight || 64; };
     var maxY = function () { return Math.max(0, document.documentElement.scrollHeight - window.innerHeight); };
+    // 나타나기 효과의 transform에 흔들리지 않게 offsetTop으로 문서 위치를 잰다
+    var docTop = function (el) { var y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; };
     var tops = function () {
-      var h = headH(), y = window.scrollY;
-      return pages.map(function (s) { return Math.max(0, Math.round(s.getBoundingClientRect().top + y - h)); });
+      var h = headH();
+      return pages.map(function (s) { return Math.max(0, docTop(s) - h); });
+    };
+    // 넘겨 설 자리 목록: 맨 위에서부터 한 화면씩 따라가며, 다음 섹션 머리로 바로 가면 잘린 채 지나가는 내용이 있을 때만 그 앞에서 한 번 더 선다
+    var stops = function () {
+      var H = headH(), vh = window.innerHeight, view = vh - H, m = maxY();
+      var minAdv = Math.max(48, view * 0.15);
+      var heads = pages.map(function (s, i) {
+        if (!i) return 0;
+        var w = s.querySelector('.wrap') || s;
+        return Math.max(0, Math.min(m, docTop(w) - H - HEAD_GAP));
+      });
+      var order = document.querySelector('.order');
+      var stuck = order && getComputedStyle(order).position === 'sticky' ? order : null;
+      var leaves = [];
+      Array.prototype.forEach.call(document.querySelectorAll(LEAF_IN_MAIN), function (el) {
+        if (el.offsetParent === null || el.offsetHeight < 2 || el.offsetWidth < 2) return;
+        if (el.querySelector(LEAF) || (stuck && stuck.contains(el))) return;
+        // 접힌 질문·자막 글처럼 화면에 안 보이는 것은 셈에서 뺀다
+        var shut = el.closest('details:not([open])');
+        if (shut && el.tagName !== 'SUMMARY' && !el.closest('summary')) return;
+        if (el.checkVisibility && !el.checkVisibility()) return;
+        var t = docTop(el);
+        leaves.push({ el: el, t: t, b: t + el.offsetHeight });
+      });
+      leaves.sort(function (a, b) { return a.t - b.t; });
+      var list = [0], y = 0, guard = 0;
+      while (y < m - 2 && guard++ < 300) {
+        var next = m, i, cut = null, T;
+        for (i = 0; i < heads.length; i++) if (heads[i] > y + 2) { next = heads[i]; break; }
+        for (i = 0; i < leaves.length; i++) {
+          var L = leaves[i];
+          if (L.t >= next + H) break;
+          if (L.b > y + vh + TOL) { cut = L; break; }
+        }
+        if (!cut) T = next;
+        else if (cut.t - GAP - H <= y + minAdv) T = y + view - OVERLAP;   // 화면보다 큰 덩어리는 한 화면씩
+        else {
+          // 잘린 것을 품은 묶음 가운데, 지금 화면 안에서 시작하고 한 화면에 들어가는 가장 큰 것의 머리에 맞춘다
+          var at = cut.t, A = cut.el.parentElement;
+          while (A && !A.classList.contains('wrap') && A.parentElement && A.parentElement.tagName !== 'MAIN') {
+            var at2 = docTop(A);
+            if (at2 - GAP - H <= y + minAdv || A.offsetHeight + GAP > view) break;
+            at = at2; A = A.parentElement;
+          }
+          T = at - GAP - H;
+        }
+        T = Math.min(T, next, m);
+        if (T <= y + 2) T = Math.min(m, y + view - OVERLAP);
+        if (T <= y + 2) break;
+        list.push(Math.round(T)); y = T;
+      }
+      return list;
     };
     var go = function (dir) {
       // 부드럽게 가는 중에 또 누르면 가던 곳을 기준으로 한 칸 더 간다
@@ -173,7 +230,7 @@
       var going = pend !== null && performance.now() < pendUntil && Math.abs(sy - pend) > 1 &&
         sy >= Math.min(pendFrom, pend) - 2 && sy <= Math.max(pendFrom, pend) + 2;
       var y = going ? pend : sy;
-      var t = tops(), m = maxY(), target = null, i;
+      var t = stops(), m = maxY(), target = null, i;
       if (dir > 0) {
         for (i = 0; i < t.length && target === null; i++) if (Math.min(t[i], m) > y + 2) target = t[i];
         if (target === null) target = m;
