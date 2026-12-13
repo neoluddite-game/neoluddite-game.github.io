@@ -155,36 +155,39 @@
     });
   }
 
-  // 페이지 넘기기: ← → 키와 오른쪽 아래 화살표 단추로 한 화면씩 넘긴다.
-  // 섹션마다 첫 화면에서 시작하고, 한 화면에 다 안 들어가는 섹션은 잘린 카드·묶음의 머리에 맞춰 나눠 넘긴다.
-  // 그래서 화면 아래에 잘려 안 보이던 내용을 건너뛰지 않는다. ↑↓·PageUp·PageDown·휠은 원래대로 조금씩 내려간다.
-  var pages = Array.prototype.slice.call(document.querySelectorAll('main > section:not(.stats)'));
+  // 페이지 넘기기: ← → 키와 오른쪽 아래 화살표 단추로 한 페이지(.page)씩 넘긴다.
+  // 넓은 화면에서는 페이지마다 머리글 아래 한 화면을 꼭 채우므로, 한 번 누르면 바로 다음 장이 나온다.
+  // 화면이 낮아 한 장이 한 화면을 넘칠 때만 잘린 내용을 먼저 보여 주고 다음 장으로 간다.
+  var pages = Array.prototype.slice.call(document.querySelectorAll('main .page'));
   var pager = document.querySelector('.pager');
+  var foot = document.querySelector('.foot');
+  var root = document.documentElement;
+  // 마지막 장은 바닥글과 합쳐 한 화면이 되게 바닥글 높이를 CSS에 알려 준다
+  var setFoot = function () { if (foot) root.style.setProperty('--foot-h', foot.offsetHeight + 'px'); };
+  setFoot();
+  window.addEventListener('resize', setFoot);
   if (pages.length > 1) {
     var LEAF = 'h1,h2,h3,p,li,dt,dd,summary,img,video,figcaption,button,a.btn';
     var LEAF_IN_MAIN = LEAF.split(',').map(function (s) { return 'main ' + s; }).join(',');
-    var HEAD_GAP = 40, GAP = 24, TOL = 6, OVERLAP = 64;
-    var pend = null, pendFrom = 0, pendUntil = 0, pTick = 0;
+    var GAP = 24, TOL = 6, OVERLAP = 64;
+    var anim = null, pTick = 0;
     var headH = function () { return top.offsetHeight || 64; };
-    var maxY = function () { return Math.max(0, document.documentElement.scrollHeight - window.innerHeight); };
+    var maxY = function () { return Math.max(0, root.scrollHeight - window.innerHeight); };
     // 나타나기 효과의 transform에 흔들리지 않게 offsetTop으로 문서 위치를 잰다
     var docTop = function (el) { var y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; };
     var tops = function () {
       var h = headH();
-      return pages.map(function (s) { return Math.max(0, docTop(s) - h); });
+      return pages.map(function (p) { return Math.max(0, docTop(p) - h); });
     };
-    // 넘겨 설 자리 목록: 맨 위에서부터 한 화면씩 따라가며, 다음 섹션 머리로 바로 가면 잘린 채 지나가는 내용이 있을 때만 그 앞에서 한 번 더 선다
+    // 넘겨 설 자리: 페이지 머리마다 서고, 한 화면을 넘치는 페이지에서만 잘린 카드·묶음의 머리에 한 번 더 선다
     var stops = function () {
       var H = headH(), vh = window.innerHeight, view = vh - H, m = maxY();
       var minAdv = Math.max(48, view * 0.15);
-      var heads = pages.map(function (s, i) {
-        if (!i) return 0;
-        var w = s.querySelector('.wrap') || s;
-        return Math.max(0, Math.min(m, docTop(w) - H - HEAD_GAP));
-      });
-      var order = document.querySelector('.order');
-      var stuck = order && getComputedStyle(order).position === 'sticky' ? order : null;
+      var heads = tops().map(function (t) { return Math.min(m, t); });
       var leaves = [];
+      // 화면을 따라 내려오는(sticky) 작전 명령서는 위치가 스크롤에 따라 바뀌므로 셈에서 뺀다
+      var order = document.querySelector('.order');
+      var stuck = order && window.getComputedStyle(order).position === 'sticky' ? order : null;
       Array.prototype.forEach.call(document.querySelectorAll(LEAF_IN_MAIN), function (el) {
         if (el.offsetParent === null || el.offsetHeight < 2 || el.offsetWidth < 2) return;
         if (el.querySelector(LEAF) || (stuck && stuck.contains(el))) return;
@@ -210,7 +213,7 @@
         else {
           // 잘린 것을 품은 묶음 가운데, 지금 화면 안에서 시작하고 한 화면에 들어가는 가장 큰 것의 머리에 맞춘다
           var at = cut.t, A = cut.el.parentElement;
-          while (A && !A.classList.contains('wrap') && A.parentElement && A.parentElement.tagName !== 'MAIN') {
+          while (A && !A.classList.contains('page') && !A.classList.contains('wrap') && A.tagName !== 'MAIN') {
             var at2 = docTop(A);
             if (at2 - GAP - H <= y + minAdv || A.offsetHeight + GAP > view) break;
             at = at2; A = A.parentElement;
@@ -224,12 +227,32 @@
       }
       return list;
     };
+    // 넘기는 움직임: 브라우저의 느린 부드러운 스크롤 대신 0.3~0.5초짜리 짧은 움직임
+    var stopAnim = function () {
+      if (!anim) return;
+      cancelAnimationFrame(anim.raf);
+      anim = null;
+      root.style.scrollBehavior = '';
+    };
+    var animateTo = function (to) {
+      stopAnim();
+      var from = window.scrollY, dist = to - from;
+      if (Math.abs(dist) < 1) return;
+      root.style.scrollBehavior = 'auto';
+      if (reduce) { window.scrollTo(0, to); root.style.scrollBehavior = ''; return; }
+      var dur = Math.min(520, 260 + Math.abs(dist) * 0.12), t0 = performance.now();
+      anim = { to: to, raf: 0 };
+      var step = function (now) {
+        var k = Math.min(1, Math.max(0, now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        window.scrollTo(0, Math.round(from + dist * e));
+        if (k < 1 && anim) anim.raf = requestAnimationFrame(step);
+        else stopAnim();
+      };
+      anim.raf = requestAnimationFrame(step);
+    };
     var go = function (dir) {
-      // 부드럽게 가는 중에 또 누르면 가던 곳을 기준으로 한 칸 더 간다
-      var sy = window.scrollY;
-      var going = pend !== null && performance.now() < pendUntil && Math.abs(sy - pend) > 1 &&
-        sy >= Math.min(pendFrom, pend) - 2 && sy <= Math.max(pendFrom, pend) + 2;
-      var y = going ? pend : sy;
+      // 넘어가는 중에 또 누르면 가던 장을 기준으로 한 장 더 간다
+      var y = anim ? anim.to : window.scrollY;
       var t = stops(), m = maxY(), target = null, i;
       if (dir > 0) {
         for (i = 0; i < t.length && target === null; i++) if (Math.min(t[i], m) > y + 2) target = t[i];
@@ -238,22 +261,18 @@
         for (i = t.length - 1; i >= 0 && target === null; i--) if (t[i] < y - 2) target = t[i];
         if (target === null) target = 0;
       }
-      target = Math.max(0, Math.min(m, target));
-      if (Math.abs(target - sy) < 1) return;
-      pend = target; pendFrom = sy; pendUntil = performance.now() + 2000;
-      window.scrollTo({ top: target, behavior: reduce ? 'auto' : 'smooth' });
+      animateTo(Math.max(0, Math.min(m, target)));
     };
-    // 휠·터치·스크롤 막대로 직접 움직이면 가던 곳은 잊는다 (화살표 단추를 빠르게 여러 번 누르는 건 이어서 간다)
-    var forget = function (e) {
-      var t = e && e.target;
-      if (t && t.closest && t.closest('.pager')) return;
-      pend = null;
-    };
-    ['wheel', 'touchstart', 'mousedown'].forEach(function (n) { window.addEventListener(n, forget, { passive: true }); });
+    // 휠·터치·스크롤 막대나 다른 키로 직접 움직이면 넘기던 움직임을 멈춘다
+    window.addEventListener('wheel', stopAnim, { passive: true });
+    window.addEventListener('touchstart', stopAnim, { passive: true });
+    window.addEventListener('mousedown', function (e) {
+      if (!(e.target && e.target.closest && e.target.closest('.pager'))) stopAnim();
+    });
     document.addEventListener('keydown', function (e) {
       if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
       var dir = e.key === 'ArrowRight' ? 1 : (e.key === 'ArrowLeft' ? -1 : 0);
-      if (!dir) { pend = null; return; }   // ↑↓ 같은 다른 키로 움직이면 가던 곳은 잊는다
+      if (!dir) { if (/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End| )$/.test(e.key)) stopAnim(); return; }
       var el = e.target;   // 글 입력, 지구 비교 막대, 영상 재생 위치 막대는 화살표를 그대로 쓴다
       if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return;
       if (document.querySelector('dialog[open]') || document.fullscreenElement) return;
@@ -267,7 +286,8 @@
       var upd = function () {
         pTick = 0;
         var y = window.scrollY, m = maxY(), t = tops(), idx = 0;
-        for (var i = 0; i < t.length; i++) if (t[i] <= y + window.innerHeight * 0.35) idx = i;
+        var probe = y + (window.innerHeight - headH()) * 0.4;
+        for (var i = 0; i < t.length; i++) if (t[i] <= probe) idx = i;
         if (y >= m - 2) idx = t.length - 1;
         nEl.textContent = pad(idx + 1);
         btns[0].setAttribute('aria-disabled', String(y <= 1));

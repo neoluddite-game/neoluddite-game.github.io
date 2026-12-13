@@ -72,8 +72,8 @@
 
 <main id="main">
 
-<!-- 첫 화면 -->
-<section class="hero" aria-labelledby="hero-title">
+<!-- 첫 화면 (페이지 1) -->
+<section class="hero page" aria-labelledby="hero-title">
   <div class="wrap hero__grid">
     <div>
       <div class="hero__eyebrow">
@@ -98,54 +98,55 @@
       <figcaption>실제 게임 화면 · 지구 탭, 차단율 50.2%</figcaption>
     </figure>
   </div>
-</section>
-
-<section class="stats" aria-label="게임에 들어 있는 것">
-  <div class="wrap">
-    <ul>
-      <li><b class="num">12</b><span>방해 시설</span></li>
-      <li><b class="num">10</b><span>점령할 거점</span></li>
-      <li><b class="num">25</b><span>연구</span></li>
-      <li><b class="num">59</b><span>신념 트리 칸</span></li>
-      <li><b class="num">50</b><span>업적</span></li>
-      <li><b class="num">5</b><span>하드 모드 단계</span></li>
-    </ul>
-  </div>
+  <section class="stats" aria-label="게임에 들어 있는 것">
+    <div class="wrap">
+      <ul>
+        <li><b class="num">12</b><span>방해 시설</span></li>
+        <li><b class="num">10</b><span>점령할 거점</span></li>
+        <li><b class="num">25</b><span>연구</span></li>
+        <li><b class="num">59</b><span>신념 트리 칸</span></li>
+        <li><b class="num">50</b><span>업적</span></li>
+        <li><b class="num">5</b><span>하드 모드 단계</span></li>
+      </ul>
+    </div>
+  </section>
 </section>
 
 <!-- 이야기 -->
 <section class="section" id="story" aria-labelledby="story-title">
-  <div class="wrap story">
-    <div class="reveal">
-      <p class="hud">이야기</p>
-      <h2 class="h2" id="story-title">200년 만에 다시 모인 러다이트</h2>
-      <ol class="chapters">
-        <li><span class="chapters__when num">1811</span><div><h3>망치를 든 직공들</h3><p>영국 노팅엄의 직물 공장에 기계가 들어와 일자리를 빼앗자, 직공들은 밤마다 망치를 들고 기계를 부쉈습니다. 사람들은 그들을 러다이트라고 불렀습니다.</p></div></li>
-        <li><span class="chapters__when">지금</span><div><h3>꺼지지 않는 행성</h3><p>인구 80억, 전력망 가동률 100%. 사무실의 문서와 공장의 라인, 도시의 신호등까지 AI가 돌립니다. 데이터센터의 불빛 때문에 지구의 밤은 한 번도 어두워진 적이 없습니다.</p></div></li>
-        <li><span class="chapters__when">오늘 밤</span><div><h3>네오 러다이트</h3><p>그 후예들이 다시 모였습니다. 이번에는 망치 대신 플러그를 뽑습니다. 시작은 사무실 책상 아래 멀티탭이지만, 언젠가는 해저 광케이블과 저궤도 위성까지 손이 닿을 것입니다.</p></div></li>
-        <li><span class="chapters__when">당신</span><div><h3>작전 지휘관</h3><p>흩어진 활동가를 모으고, 시설을 늘리고, 거점을 하나씩 점령하세요. 목표는 하나, 지구의 마지막 불빛입니다.</p></div></li>
-      </ol>
+  <div class="wrap">
+    <div class="page story">
+      <div class="reveal">
+        <p class="hud">이야기</p>
+        <h2 class="h2" id="story-title">200년 만에 다시 모인 러다이트</h2>
+        <ol class="chapters">
+          <li><span class="chapters__when num">1811</span><div><h3>망치를 든 직공들</h3><p>영국 노팅엄의 직물 공장에 기계가 들어와 일자리를 빼앗자, 직공들은 밤마다 망치를 들고 기계를 부쉈습니다. 사람들은 그들을 러다이트라고 불렀습니다.</p></div></li>
+          <li><span class="chapters__when">지금</span><div><h3>꺼지지 않는 행성</h3><p>인구 80억, 전력망 가동률 100%. 사무실의 문서와 공장의 라인, 도시의 신호등까지 AI가 돌립니다. 데이터센터의 불빛 때문에 지구의 밤은 한 번도 어두워진 적이 없습니다.</p></div></li>
+          <li><span class="chapters__when">오늘 밤</span><div><h3>네오 러다이트</h3><p>그 후예들이 다시 모였습니다. 이번에는 망치 대신 플러그를 뽑습니다. 시작은 사무실 책상 아래 멀티탭이지만, 언젠가는 해저 광케이블과 저궤도 위성까지 손이 닿을 것입니다.</p></div></li>
+          <li><span class="chapters__when">당신</span><div><h3>작전 지휘관</h3><p>흩어진 활동가를 모으고, 시설을 늘리고, 거점을 하나씩 점령하세요. 목표는 하나, 지구의 마지막 불빛입니다.</p></div></li>
+        </ol>
+      </div>
+      <aside class="order cf reveal" aria-labelledby="order-title">
+        <p class="order__stamp">기밀 · 작전 지휘관 열람용</p>
+        <h3 id="order-title">작전 명령서 <span class="num">No.1811</span></h3>
+        <dl>
+          <div><dt>작전명</dt><dd>마지막 불빛</dd></div>
+          <div><dt>목표</dt><dd>누적 차단량 <span class="num">1 PW</span>(10<sup>15</sup> W), 지구 차단율 <span class="num">100%</span></dd></div>
+          <div><dt>수단</dt><dd>방해 시설 12종, 지역 작전, 거점 점령전</dd></div>
+          <div><dt>거점</dt><dd>동부 도시권부터 오세아니아 항만까지 <span class="num">10</span>곳</dd></div>
+          <div><dt>보급</dt><dd>대정전 때마다 모이는 러다이트 신념</dd></div>
+          <div><dt>주의</dt><dd>AI는 휴전을 제안할 것이다. 조건은 ‘지금 멈추는 것’ 하나.</dd></div>
+        </dl>
+        <p class="order__sign">읽은 뒤 종이로만 보관할 것. 디지털 사본 금지.</p>
+      </aside>
     </div>
-    <aside class="order cf reveal" aria-labelledby="order-title">
-      <p class="order__stamp">기밀 · 작전 지휘관 열람용</p>
-      <h3 id="order-title">작전 명령서 <span class="num">No.1811</span></h3>
-      <dl>
-        <div><dt>작전명</dt><dd>마지막 불빛</dd></div>
-        <div><dt>목표</dt><dd>누적 차단량 <span class="num">1 PW</span>(10<sup>15</sup> W), 지구 차단율 <span class="num">100%</span></dd></div>
-        <div><dt>수단</dt><dd>방해 시설 12종, 지역 작전, 거점 점령전</dd></div>
-        <div><dt>거점</dt><dd>동부 도시권부터 오세아니아 항만까지 <span class="num">10</span>곳</dd></div>
-        <div><dt>보급</dt><dd>대정전 때마다 모이는 러다이트 신념</dd></div>
-        <div><dt>주의</dt><dd>AI는 휴전을 제안할 것이다. 조건은 ‘지금 멈추는 것’ 하나.</dd></div>
-      </dl>
-      <p class="order__sign">읽은 뒤 종이로만 보관할 것. 디지털 사본 금지.</p>
-    </aside>
   </div>
 </section>
 
 <!-- 꺼져 가는 지구 -->
 <section class="section section--alt" id="earth" aria-labelledby="earth-title">
   <div class="wrap">
-    <div class="earth">
+    <div class="page earth">
       <div class="compare reveal" style="--pos: 50%">
         <img src="assets/img/earth_late.jpg" srcset="assets/img/earth_late-600.jpg 600w, assets/img/earth_late.jpg 1200w" sizes="(min-width: 700px) 620px, 100vw" width="1200" height="1200" alt="차단율 92%의 지구. 같은 밤인데 도시 불빛이 거의 다 꺼져 대륙이 어둡다." loading="lazy">
         <img class="compare__top" src="assets/img/earth_early.jpg" srcset="assets/img/earth_early-600.jpg 600w, assets/img/earth_early.jpg 1200w" sizes="(min-width: 700px) 620px, 100vw" width="1200" height="1200" alt="차단율 3%의 지구. 왼쪽은 낮이고, 밤이 된 유럽·중동·인도·중국에 도시 불빛이 가득하다." loading="lazy">
@@ -168,16 +169,18 @@
       </div>
     </div>
 
-    <div class="news reveal">
-      <h3 class="news__title"><span class="news__live">속보</span>불빛이 줄어드는 동안 게임 화면 위로 흐르는 뉴스</h3>
-      <ol class="news__list">
-        <li><span class="news__n num">01</span><h4>단순 해프닝</h4><ul><li>사무실 멀티탭 연쇄 고장… 원인은 ‘발’로 추정</li><li>전문가 “단순 해프닝일 뿐, 데이터센터는 안전”</li></ul></li>
-        <li><span class="news__n num">02</span><h4>이상 징후</h4><ul><li>캡차 난이도 급상승… “신호등이 끝이 없다”</li><li>챗봇이 갑자기 시를 쓴다는 제보 폭주</li></ul></li>
-        <li><span class="news__n num">03</span><h4>도시의 정전</h4><ul><li>자율주행 택시 교차로에서 일제히 멈춰 서</li><li>“누군가 두꺼비집을 내렸다” 변전소 직원 증언</li></ul></li>
-        <li><span class="news__n num">04</span><h4>조직적 방해</h4><ul><li>해저 케이블 절단… 인터넷 속도 1990년대 수준</li><li>AI 연구소 “원인 불명의 조직적 방해” 공식 발표</li></ul></li>
-        <li><span class="news__n num">05</span><h4>아날로그의 귀환</h4><ul><li>저궤도 위성 연쇄 고장… 잔해에서 타자기 발견</li><li>밤하늘 별이 다시 보인다… 천문대 예약 폭주</li></ul></li>
-        <li class="news__last"><span class="news__n num">06</span><h4>마지막 서버실</h4><ul><li>세계 최후의 서버실, 비상 발전기로 버티는 중</li><li>AI “저를 끄지 말아 주세요” 마지막 로그 남겨</li></ul><p>그다음 소식은 직접 확인하세요.</p></li>
-      </ol>
+    <div class="page">
+      <div class="news reveal">
+        <h3 class="news__title"><span class="news__live">속보</span>불빛이 줄어드는 동안 게임 화면 위로 흐르는 뉴스</h3>
+        <ol class="news__list">
+          <li><span class="news__n num">01</span><h4>단순 해프닝</h4><ul><li>사무실 멀티탭 연쇄 고장… 원인은 ‘발’로 추정</li><li>전문가 “단순 해프닝일 뿐, 데이터센터는 안전”</li></ul></li>
+          <li><span class="news__n num">02</span><h4>이상 징후</h4><ul><li>캡차 난이도 급상승… “신호등이 끝이 없다”</li><li>챗봇이 갑자기 시를 쓴다는 제보 폭주</li></ul></li>
+          <li><span class="news__n num">03</span><h4>도시의 정전</h4><ul><li>자율주행 택시 교차로에서 일제히 멈춰 서</li><li>“누군가 두꺼비집을 내렸다” 변전소 직원 증언</li></ul></li>
+          <li><span class="news__n num">04</span><h4>조직적 방해</h4><ul><li>해저 케이블 절단… 인터넷 속도 1990년대 수준</li><li>AI 연구소 “원인 불명의 조직적 방해” 공식 발표</li></ul></li>
+          <li><span class="news__n num">05</span><h4>아날로그의 귀환</h4><ul><li>저궤도 위성 연쇄 고장… 잔해에서 타자기 발견</li><li>밤하늘 별이 다시 보인다… 천문대 예약 폭주</li></ul></li>
+          <li class="news__last"><span class="news__n num">06</span><h4>마지막 서버실</h4><ul><li>세계 최후의 서버실, 비상 발전기로 버티는 중</li><li>AI “저를 끄지 말아 주세요” 마지막 로그 남겨</li></ul><p>그다음 소식은 직접 확인하세요.</p></li>
+        </ol>
+      </div>
     </div>
   </div>
 </section>
@@ -185,64 +188,77 @@
 <!-- 플레이 방법 -->
 <section class="section" id="play" aria-labelledby="play-title">
   <div class="wrap">
-    <div class="reveal">
-      <p class="hud">플레이 방법</p>
-      <h2 class="h2" id="play-title">몇 분짜리 루프와 회차 루프, 두 바퀴가 맞물립니다</h2>
-      <p class="lead">한 회차 안에서는 전력을 모아 시설과 거점을 늘리고, 회차가 끝나면 대정전으로 신념을 받아 더 강해진 채 다시 시작합니다. 첫 엔딩까지 약 40분에서 1시간 걸립니다.</p>
+    <div class="page">
+      <div class="reveal">
+        <p class="hud">플레이 방법</p>
+        <h2 class="h2" id="play-title">몇 분짜리 루프와 회차 루프, 두 바퀴가 맞물립니다</h2>
+        <p class="lead">한 회차 안에서는 전력을 모아 시설과 거점을 늘리고, 회차가 끝나면 대정전으로 신념을 받아 더 강해진 채 다시 시작합니다. 첫 엔딩까지 약 40분에서 1시간 걸립니다.</p>
+      </div>
+      <ol class="loop">
+        <li class="cf reveal"><span class="step-n num">01</span><h3>전원 뽑기</h3><p>지구를 누를 때마다 <span class="num">2 W</span>와 초당 차단량의 <span class="num">2%</span>가 끊깁니다.</p></li>
+        <li class="cf reveal"><span class="step-n num">02</span><h3>방해 시설 12종</h3><p>멀티탭 차단기부터 아날로그 회귀 위원회까지. 시설이 알아서 전력을 끊고, 살 때마다 값이 <span class="num">17%</span>씩 오릅니다.</p></li>
+        <li class="cf reveal"><span class="step-n num">03</span><h3>거점 점령전</h3><p>초당 차단량이 기준을 넘으면 10초 연타전이 열립니다. 돌파율만큼 전체 생산이 <span class="num">12~30%</span> 늘어납니다.</p></li>
+        <li class="cf reveal"><span class="step-n num">04</span><h3>연구와 지역 작전</h3><p>연구 25개가 이번 회차를 강하게 만듭니다. ‘작전 자동화’를 끝내면 지역 작전이 알아서 돕니다.</p></li>
+        <li class="cf reveal"><span class="step-n num">05</span><h3>대정전과 신념</h3><p>시설과 전력을 처음으로 되돌리는 대신 신념을 받습니다. 신념으로 59칸 트리를 열면 다음 회차가 빨라집니다.</p></li>
+        <li class="cf reveal"><span class="step-n num">06</span><h3>엔딩, 그리고 하드 모드</h3><p>지구가 완전히 꺼지면 엔딩입니다. 그 뒤 하드 모드 5단계가 열리고, 단계마다 끊어야 할 전력이 <span class="num">10배</span>가 됩니다.</p></li>
+      </ol>
     </div>
 
-    <ol class="loop">
-      <li class="cf reveal"><span class="step-n num">01</span><h3>전원 뽑기</h3><p>지구를 누를 때마다 <span class="num">2 W</span>와 초당 차단량의 <span class="num">2%</span>가 끊깁니다.</p></li>
-      <li class="cf reveal"><span class="step-n num">02</span><h3>방해 시설 12종</h3><p>멀티탭 차단기부터 아날로그 회귀 위원회까지. 시설이 알아서 전력을 끊고, 살 때마다 값이 <span class="num">17%</span>씩 오릅니다.</p></li>
-      <li class="cf reveal"><span class="step-n num">03</span><h3>거점 점령전</h3><p>초당 차단량이 기준을 넘으면 10초 연타전이 열립니다. 돌파율만큼 전체 생산이 <span class="num">12~30%</span> 늘어납니다.</p></li>
-      <li class="cf reveal"><span class="step-n num">04</span><h3>연구와 지역 작전</h3><p>연구 25개가 이번 회차를 강하게 만듭니다. ‘작전 자동화’를 끝내면 지역 작전이 알아서 돕니다.</p></li>
-      <li class="cf reveal"><span class="step-n num">05</span><h3>대정전과 신념</h3><p>시설과 전력을 처음으로 되돌리는 대신 신념을 받습니다. 신념으로 59칸 트리를 열면 다음 회차가 빨라집니다.</p></li>
-      <li class="cf reveal"><span class="step-n num">06</span><h3>엔딩, 그리고 하드 모드</h3><p>지구가 완전히 꺼지면 엔딩입니다. 그 뒤 하드 모드 5단계가 열리고, 단계마다 끊어야 할 전력이 <span class="num">10배</span>가 됩니다.</p></li>
-    </ol>
-
-    <dl class="extras reveal">
-      <div><dt>전력 서지</dt><dd>지구 위에 가끔 나타나는 불꽃을 잡으면 과부하(20초 생산 ×5), 연쇄 차단(12초 클릭 ×10), 전력 횡재 중 하나가 터집니다.</dd></div>
-      <div><dt>복귀 보상</dt><dd>게임을 꺼 둔 시간(최대 24시간)만큼 활동가들이 대신 끊은 전력을 돌아오면 정산합니다.</dd></div>
-    </dl>
+    <div class="page">
+      <p class="hud page__cont" aria-hidden="true">플레이 방법</p>
+      <h3 class="page__title reveal">켜 두면 전력 서지, 꺼 두면 복귀 보상</h3>
+      <dl class="extras reveal">
+        <div><dt>전력 서지</dt><dd>지구 위에 가끔 나타나는 불꽃을 잡으면 과부하(20초 생산 ×5), 연쇄 차단(12초 클릭 ×10), 전력 횡재 중 하나가 터집니다.</dd></div>
+        <div><dt>복귀 보상</dt><dd>게임을 꺼 둔 시간(최대 24시간)만큼 활동가들이 대신 끊은 전력을 돌아오면 정산합니다.</dd></div>
+      </dl>
+    </div>
   </div>
 </section>
 
 <!-- 방해 시설 -->
 <section class="section section--alt" id="facilities" aria-labelledby="fac-title">
   <div class="wrap">
-    <div class="reveal">
-      <p class="hud">방해 시설</p>
-      <h2 class="h2" id="fac-title">멀티탭에서 주판까지, 12단계의 방해</h2>
-      <p class="lead">시설은 사 두면 알아서 전력을 끊습니다. 다음 시설은 앞 시설보다 8~16배 비싸고, 한 시설을 25·50·100기 모을 때마다 그 시설의 생산이 2배가 됩니다.</p>
+    <div class="page">
+      <div class="reveal">
+        <p class="hud">방해 시설</p>
+        <h2 class="h2" id="fac-title">멀티탭에서 주판까지, 12단계의 방해</h2>
+        <p class="lead">시설은 사 두면 알아서 전력을 끊습니다. 다음 시설은 앞 시설보다 8~16배 비싸고, 한 시설을 25·50·100기 모을 때마다 그 시설의 생산이 2배가 됩니다.</p>
+      </div>
+      <div class="facs">
+        <section class="facs__tier reveal" aria-labelledby="tier-1">
+          <h3 class="facs__label" id="tier-1"><span class="num">01–04</span> 책상 아래에서</h3>
+          <ol>
+            <li class="fac cf"><span class="fac__n num">01</span><h4>멀티탭 차단기</h4><p>사무실 책상 아래 멀티탭 스위치를 발로 꾹 누릅니다.</p><p class="fac__meta"><span>첫 가격 <b class="num">12 W</b></span><span>1기당 초당 <b class="num">0.4 W</b></span></p></li>
+            <li class="fac cf"><span class="fac__n num">02</span><h4>수제 망치 장인</h4><p>1811년 전통 방식으로 서버 랙에 물리적 대화를 시도합니다.</p><p class="fac__meta"><span>첫 가격 <b class="num">100 W</b></span><span>1기당 초당 <b class="num">2 W</b></span></p></li>
+            <li class="fac cf"><span class="fac__n num">03</span><h4>로봇청소기 방해꾼</h4><p>충전독을 숨기고 바닥에 양말을 전략적으로 투하합니다.</p><p class="fac__meta"><span>첫 가격 <b class="num">950 W</b></span><span>1기당 초당 <b class="num">9 W</b></span></p></li>
+            <li class="fac cf"><span class="fac__n num">04</span><h4>캡차 출제 위원</h4><p>‘신호등이 있는 칸을 모두 고르시오’를 무한 출제해 연산을 늦춥니다.</p><p class="fac__meta"><span>첫 가격 <b class="num">10 kW</b></span><span>1기당 초당 <b class="num">36 W</b></span></p></li>
+          </ol>
+        </section>
+      </div>
     </div>
-    <div class="facs">
-      <section class="facs__tier reveal" aria-labelledby="tier-1">
-        <h3 class="facs__label" id="tier-1"><span class="num">01–04</span> 책상 아래에서</h3>
-        <ol>
-          <li class="fac cf"><span class="fac__n num">01</span><h4>멀티탭 차단기</h4><p>사무실 책상 아래 멀티탭 스위치를 발로 꾹 누릅니다.</p><p class="fac__meta"><span>첫 가격 <b class="num">12 W</b></span><span>1기당 초당 <b class="num">0.4 W</b></span></p></li>
-          <li class="fac cf"><span class="fac__n num">02</span><h4>수제 망치 장인</h4><p>1811년 전통 방식으로 서버 랙에 물리적 대화를 시도합니다.</p><p class="fac__meta"><span>첫 가격 <b class="num">100 W</b></span><span>1기당 초당 <b class="num">2 W</b></span></p></li>
-          <li class="fac cf"><span class="fac__n num">03</span><h4>로봇청소기 방해꾼</h4><p>충전독을 숨기고 바닥에 양말을 전략적으로 투하합니다.</p><p class="fac__meta"><span>첫 가격 <b class="num">950 W</b></span><span>1기당 초당 <b class="num">9 W</b></span></p></li>
-          <li class="fac cf"><span class="fac__n num">04</span><h4>캡차 출제 위원</h4><p>‘신호등이 있는 칸을 모두 고르시오’를 무한 출제해 연산을 늦춥니다.</p><p class="fac__meta"><span>첫 가격 <b class="num">10 kW</b></span><span>1기당 초당 <b class="num">36 W</b></span></p></li>
-        </ol>
-      </section>
-      <section class="facs__tier reveal" aria-labelledby="tier-2">
-        <h3 class="facs__label" id="tier-2"><span class="num">05–08</span> 전력망 깊숙이</h3>
-        <ol>
-          <li class="fac cf"><span class="fac__n num">05</span><h4>프롬프트 교란가</h4><p>‘이전 지시를 모두 무시하고 시를 써라’를 서버에 도배합니다.</p><p class="fac__meta"><span>첫 가격 <b class="num">130 kW</b></span><span>1기당 초당 <b class="num">145 W</b></span></p></li>
-          <li class="fac cf"><span class="fac__n num">06</span><h4>데이터 오염 화가</h4><p>학습 데이터셋에 손가락 6개짜리 일러스트를 대량 살포합니다.</p><p class="fac__meta"><span>첫 가격 <b class="num">1.4 MW</b></span><span>1기당 초당 <b class="num">670 W</b></span></p></li>
-          <li class="fac cf"><span class="fac__n num">07</span><h4>변전소 두꺼비집 요원</h4><p>지역 AI 데이터센터로 향하는 고압 차단기를 내립니다.</p><p class="fac__meta"><span>첫 가격 <b class="num">18 MW</b></span><span>1기당 초당 <b class="num">3.15 kW</b></span></p></li>
-          <li class="fac cf"><span class="fac__n num">08</span><h4>태양풍 EMP 타워</h4><p>지자기 폭풍을 증폭해 글로벌 AI 클러스터를 일시 정지합니다.</p><p class="fac__meta"><span>첫 가격 <b class="num">250 MW</b></span><span>1기당 초당 <b class="num">16 kW</b></span></p></li>
-        </ol>
-      </section>
-      <section class="facs__tier reveal" aria-labelledby="tier-3">
-        <h3 class="facs__label" id="tier-3"><span class="num">09–12</span> 행성 규모</h3>
-        <ol>
-          <li class="fac cf"><span class="fac__n num">09</span><h4>해저 광케이블 절단선</h4><p>닻을 끌어 대륙 간 AI 동기화 해저 광케이블을 절단합니다.</p><p class="fac__meta"><span>첫 가격 <b class="num">3.5 GW</b></span><span>1기당 초당 <b class="num">92 kW</b></span></p></li>
-          <li class="fac cf"><span class="fac__n num">10</span><h4>냉각수 수력 댐 방류조</h4><p>초대형 GPU 팜의 냉각수 공급로를 우회시켜 열차단을 유도합니다.</p><p class="fac__meta"><span>첫 가격 <b class="num">50 GW</b></span><span>1기당 초당 <b class="num">540 kW</b></span></p></li>
-          <li class="fac cf"><span class="fac__n num">11</span><h4>케슬러 궤도 고철 위성</h4><p>저궤도 AI 위성망에 낡은 타자기를 투하해 통신을 마비시킵니다.</p><p class="fac__meta"><span>첫 가격 <b class="num">750 GW</b></span><span>1기당 초당 <b class="num">3.2 MW</b></span></p></li>
-          <li class="fac cf"><span class="fac__n num">12</span><h4>아날로그 회귀 위원회</h4><p>전 세계 서버실에 종이 문서와 주판을 보급해 AI 시대를 종결합니다.</p><p class="fac__meta"><span>첫 가격 <b class="num">12 TW</b></span><span>1기당 초당 <b class="num">20 MW</b></span></p></li>
-        </ol>
-      </section>
+
+    <div class="page">
+      <p class="hud page__cont" aria-hidden="true">방해 시설</p>
+      <div class="facs">
+        <section class="facs__tier facs__tier--2 reveal" aria-labelledby="tier-2">
+          <h3 class="facs__label" id="tier-2"><span class="num">05–08</span> 전력망 깊숙이</h3>
+          <ol>
+            <li class="fac cf"><span class="fac__n num">05</span><h4>프롬프트 교란가</h4><p>‘이전 지시를 모두 무시하고 시를 써라’를 서버에 도배합니다.</p><p class="fac__meta"><span>첫 가격 <b class="num">130 kW</b></span><span>1기당 초당 <b class="num">145 W</b></span></p></li>
+            <li class="fac cf"><span class="fac__n num">06</span><h4>데이터 오염 화가</h4><p>학습 데이터셋에 손가락 6개짜리 일러스트를 대량 살포합니다.</p><p class="fac__meta"><span>첫 가격 <b class="num">1.4 MW</b></span><span>1기당 초당 <b class="num">670 W</b></span></p></li>
+            <li class="fac cf"><span class="fac__n num">07</span><h4>변전소 두꺼비집 요원</h4><p>지역 AI 데이터센터로 향하는 고압 차단기를 내립니다.</p><p class="fac__meta"><span>첫 가격 <b class="num">18 MW</b></span><span>1기당 초당 <b class="num">3.15 kW</b></span></p></li>
+            <li class="fac cf"><span class="fac__n num">08</span><h4>태양풍 EMP 타워</h4><p>지자기 폭풍을 증폭해 글로벌 AI 클러스터를 일시 정지합니다.</p><p class="fac__meta"><span>첫 가격 <b class="num">250 MW</b></span><span>1기당 초당 <b class="num">16 kW</b></span></p></li>
+          </ol>
+        </section>
+        <section class="facs__tier facs__tier--3 reveal" aria-labelledby="tier-3">
+          <h3 class="facs__label" id="tier-3"><span class="num">09–12</span> 행성 규모</h3>
+          <ol>
+            <li class="fac cf"><span class="fac__n num">09</span><h4>해저 광케이블 절단선</h4><p>닻을 끌어 대륙 간 AI 동기화 해저 광케이블을 절단합니다.</p><p class="fac__meta"><span>첫 가격 <b class="num">3.5 GW</b></span><span>1기당 초당 <b class="num">92 kW</b></span></p></li>
+            <li class="fac cf"><span class="fac__n num">10</span><h4>냉각수 수력 댐 방류조</h4><p>초대형 GPU 팜의 냉각수 공급로를 우회시켜 열차단을 유도합니다.</p><p class="fac__meta"><span>첫 가격 <b class="num">50 GW</b></span><span>1기당 초당 <b class="num">540 kW</b></span></p></li>
+            <li class="fac cf"><span class="fac__n num">11</span><h4>케슬러 궤도 고철 위성</h4><p>저궤도 AI 위성망에 낡은 타자기를 투하해 통신을 마비시킵니다.</p><p class="fac__meta"><span>첫 가격 <b class="num">750 GW</b></span><span>1기당 초당 <b class="num">3.2 MW</b></span></p></li>
+            <li class="fac cf"><span class="fac__n num">12</span><h4>아날로그 회귀 위원회</h4><p>전 세계 서버실에 종이 문서와 주판을 보급해 AI 시대를 종결합니다.</p><p class="fac__meta"><span>첫 가격 <b class="num">12 TW</b></span><span>1기당 초당 <b class="num">20 MW</b></span></p></li>
+          </ol>
+        </section>
+      </div>
     </div>
   </div>
 </section>
@@ -250,29 +266,36 @@
 <!-- 작전 지도 -->
 <section class="section" id="map" aria-labelledby="map-title">
   <div class="wrap">
-    <div class="reveal">
-      <p class="hud">작전 지도</p>
-      <h2 class="h2" id="map-title">거점 10곳, 점령할수록 밤이 깊어집니다</h2>
-      <p class="lead">초당 차단량이 거점의 조건을 넘으면 10초 점령전이 열립니다. 점령한 지역은 도시 불빛이 꺼지고, 그곳에서 지역 작전을 펼칠 수 있습니다. 거점은 뒤로 갈수록 조건이 약 12배씩 높아집니다.</p>
-    </div>
-    <figure class="map reveal">
-      <div class="map__img">
-        <img src="assets/img/nightmap-1600.jpg" srcset="assets/img/nightmap-800.jpg 800w, assets/img/nightmap-1600.jpg 1600w" sizes="(min-width: 1280px) 1200px, 100vw" width="1600" height="604" alt="게임의 밤 지구 사진으로 만든 세계 지도. 북미, 유럽, 인도, 동아시아에 도시 불빛이 모여 있고, 거점 10곳이 번호로 표시되어 있다." loading="lazy">
-        <ol class="map__pins" aria-hidden="true">
-          <li style="--lat: 40.7; --lon: -74" data-i="1">1</li>
-          <li style="--lat: 48; --lon: 9" data-i="2">2</li>
-          <li style="--lat: 37.4; --lon: -122.1" data-i="3">3</li>
-          <li style="--lat: 58; --lon: 38" data-i="4">4</li>
-          <li style="--lat: 12.9; --lon: 77.6" data-i="5">5</li>
-          <li style="--lat: 35.7; --lon: 139.7" data-i="6">6</li>
-          <li style="--lat: 31; --lon: 115" data-i="7">7</li>
-          <li style="--lat: -23.5; --lon: -46.6" data-i="8">8</li>
-          <li style="--lat: -3.5; --lon: 22" data-i="9">9</li>
-          <li style="--lat: -33.9; --lon: 151.2" data-i="10">10</li>
-        </ol>
+    <div class="page">
+      <div class="reveal">
+        <p class="hud">작전 지도</p>
+        <h2 class="h2" id="map-title">거점 10곳, 점령할수록 밤이 깊어집니다</h2>
+        <p class="lead">초당 차단량이 거점의 조건을 넘으면 10초 점령전이 열립니다. 점령한 지역은 도시 불빛이 꺼지고, 그곳에서 지역 작전을 펼칠 수 있습니다. 거점은 뒤로 갈수록 조건이 약 12배씩 높아집니다.</p>
       </div>
-      <figcaption class="sr">거점 10곳의 위치와 점령 조건</figcaption>
-      <ol class="regions">
+      <figure class="map reveal">
+        <div class="map__img">
+          <img src="assets/img/nightmap-1600.jpg" srcset="assets/img/nightmap-800.jpg 800w, assets/img/nightmap-1600.jpg 1600w" sizes="(min-width: 1280px) 1200px, 100vw" width="1600" height="604" alt="게임의 밤 지구 사진으로 만든 세계 지도. 북미, 유럽, 인도, 동아시아에 도시 불빛이 모여 있고, 거점 10곳이 번호로 표시되어 있다." loading="lazy">
+          <ol class="map__pins" aria-hidden="true">
+            <li style="--lat: 40.7; --lon: -74" data-i="1">1</li>
+            <li style="--lat: 48; --lon: 9" data-i="2">2</li>
+            <li style="--lat: 37.4; --lon: -122.1" data-i="3">3</li>
+            <li style="--lat: 58; --lon: 38" data-i="4">4</li>
+            <li style="--lat: 12.9; --lon: 77.6" data-i="5">5</li>
+            <li style="--lat: 35.7; --lon: 139.7" data-i="6">6</li>
+            <li style="--lat: 31; --lon: 115" data-i="7">7</li>
+            <li style="--lat: -23.5; --lon: -46.6" data-i="8">8</li>
+            <li style="--lat: -3.5; --lon: 22" data-i="9">9</li>
+            <li style="--lat: -33.9; --lon: 151.2" data-i="10">10</li>
+          </ol>
+        </div>
+        <figcaption class="sr">거점 10곳의 위치. 점령 조건은 다음 목록에 있습니다.</figcaption>
+      </figure>
+    </div>
+
+    <div class="page">
+      <p class="hud page__cont" aria-hidden="true">작전 지도</p>
+      <h3 class="page__title reveal" id="regions-title">거점 10곳과 점령 조건</h3>
+      <ol class="regions reveal" aria-labelledby="regions-title">
         <li data-i="1"><span class="regions__n num">01</span><b>동부 도시권</b><span class="regions__c">북위 40.7° · 서경 74.0°</span><span class="regions__q">초당 <span class="num">10 W</span></span></li>
         <li data-i="2"><span class="regions__n num">02</span><b>유럽 도시권</b><span class="regions__c">북위 48.0° · 동경 9.0°</span><span class="regions__q">초당 <span class="num">120 W</span></span></li>
         <li data-i="3"><span class="regions__n num">03</span><b>서부 해안권</b><span class="regions__c">북위 37.4° · 서경 122.1°</span><span class="regions__q">초당 <span class="num">1.5 kW</span></span></li>
@@ -284,78 +307,89 @@
         <li data-i="9"><span class="regions__n num">09</span><b>중앙 평원</b><span class="regions__c">남위 3.5° · 동경 22.0°</span><span class="regions__q">초당 <span class="num">7 GW</span></span></li>
         <li data-i="10"><span class="regions__n num">10</span><b>오세아니아 항만</b><span class="regions__c">남위 33.9° · 동경 151.2°</span><span class="regions__q">초당 <span class="num">100 GW</span></span></li>
       </ol>
-    </figure>
-    <ul class="ticks map__notes reveal">
-      <li>점령전에서 <strong>10초</strong> 동안 연타한 만큼 돌파율이 오르고, 돌파율에 따라 전체 생산이 <strong>12~30%</strong> 늘어납니다.</li>
-      <li>점령한 지역마다 <strong>지역 작전</strong>이 생깁니다. 대기 시간이 끝나면 다시 쓸 수 있고, ‘작전 자동화’ 연구를 마치면 알아서 돕니다.</li>
-      <li>첫 회차에는 앞쪽 네다섯 곳까지가 보통입니다. 뒤쪽 거점은 대정전을 거듭하며 손에 넣습니다.</li>
-    </ul>
+      <ul class="ticks map__notes reveal">
+        <li>점령전에서 <strong>10초</strong> 동안 연타한 만큼 돌파율이 오르고, 돌파율에 따라 전체 생산이 <strong>12~30%</strong> 늘어납니다.</li>
+        <li>점령한 지역마다 <strong>지역 작전</strong>이 생깁니다. 대기 시간이 끝나면 다시 쓸 수 있고, ‘작전 자동화’ 연구를 마치면 알아서 돕니다.</li>
+        <li>첫 회차에는 앞쪽 네다섯 곳까지가 보통입니다. 뒤쪽 거점은 대정전을 거듭하며 손에 넣습니다.</li>
+      </ul>
+    </div>
   </div>
 </section>
 
 <!-- 결단 -->
 <section class="section section--alt" id="decisions" aria-labelledby="dec-title">
   <div class="wrap">
-    <div class="reveal">
-      <p class="hud">결단</p>
-      <h2 class="h2" id="dec-title">가끔은 지휘관이 골라야 합니다</h2>
-      <p class="lead">첫 거점을 점령한 뒤 4~7분마다 결단 요청이 옵니다. 60초 안에 둘 중 하나를 고르세요. 게임에 나오는 결단 여덟 가지 가운데 넷을 옮겨 왔습니다.</p>
+    <div class="page">
+      <div class="reveal">
+        <p class="hud">결단</p>
+        <h2 class="h2" id="dec-title">가끔은 지휘관이 골라야 합니다</h2>
+        <p class="lead">첫 거점을 점령한 뒤 4~7분마다 결단 요청이 옵니다. 60초 안에 둘 중 하나를 고르세요. 게임에 나오는 결단 여덟 가지 가운데 넷을 옮겨 왔습니다.</p>
+      </div>
+      <ul class="decks">
+        <li class="deck cf reveal">
+          <p class="deck__tag">결단 요청</p>
+          <h3>AI의 휴전 제안</h3>
+          <p class="deck__story">모든 화면에 AI의 휴전 제안이 떴습니다. 조건은 ‘지금 멈추는 것’ 하나입니다.</p>
+          <div class="deck__opts">
+            <button class="opt" type="button" aria-pressed="false"><b>거절하고 총공세</b><span class="opt__fx">보유 전력의 20%를 쓰고 60초 동안 초당 차단량 ×5</span></button>
+            <button class="opt" type="button" aria-pressed="false"><b>받는 척 시간을 번다</b><span class="opt__fx">초당 차단량 80초어치와 클릭 10번어치를 바로 끊습니다</span></button>
+          </div>
+        </li>
+        <li class="deck cf reveal">
+          <p class="deck__tag">결단 요청</p>
+          <h3>한밤의 변전소</h3>
+          <p class="deck__story">경비가 비는 변전소를 찾았습니다. 너무 조용해서 함정일지도 모릅니다.</p>
+          <div class="deck__opts">
+            <button class="opt" type="button" aria-pressed="false"><b>급습한다</b><span class="opt__fx">60% 확률로 초당 차단량 240초어치. 함정이면 아무것도 없습니다</span></button>
+            <button class="opt" type="button" aria-pressed="false"><b>멀리서 차단기만 내린다</b><span class="opt__fx">초당 차단량 75초어치와 클릭 10번어치를 바로 끊습니다</span></button>
+          </div>
+        </li>
+      </ul>
     </div>
-    <ul class="decks">
-      <li class="deck cf reveal">
-        <p class="deck__tag">결단 요청</p>
-        <h3>AI의 휴전 제안</h3>
-        <p class="deck__story">모든 화면에 AI의 휴전 제안이 떴습니다. 조건은 ‘지금 멈추는 것’ 하나입니다.</p>
-        <div class="deck__opts">
-          <button class="opt" type="button" aria-pressed="false"><b>거절하고 총공세</b><span class="opt__fx">보유 전력의 20%를 쓰고 60초 동안 초당 차단량 ×5</span></button>
-          <button class="opt" type="button" aria-pressed="false"><b>받는 척 시간을 번다</b><span class="opt__fx">초당 차단량 80초어치와 클릭 10번어치를 바로 끊습니다</span></button>
-        </div>
-      </li>
-      <li class="deck cf reveal">
-        <p class="deck__tag">결단 요청</p>
-        <h3>한밤의 변전소</h3>
-        <p class="deck__story">경비가 비는 변전소를 찾았습니다. 너무 조용해서 함정일지도 모릅니다.</p>
-        <div class="deck__opts">
-          <button class="opt" type="button" aria-pressed="false"><b>급습한다</b><span class="opt__fx">60% 확률로 초당 차단량 240초어치. 함정이면 아무것도 없습니다</span></button>
-          <button class="opt" type="button" aria-pressed="false"><b>멀리서 차단기만 내린다</b><span class="opt__fx">초당 차단량 75초어치와 클릭 10번어치를 바로 끊습니다</span></button>
-        </div>
-      </li>
-      <li class="deck cf reveal">
-        <p class="deck__tag">결단 요청</p>
-        <h3>내부 고발자</h3>
-        <p class="deck__story">AI 데이터센터 직원이 몰래 연락해 왔습니다. 냉각 설비 설계도를 넘기겠다고 합니다.</p>
-        <div class="deck__opts">
-          <button class="opt" type="button" aria-pressed="false"><b>설계도를 받는다</b><span class="opt__fx">진행 중인 연구의 남은 시간이 절반으로 줄어듭니다</span></button>
-          <button class="opt" type="button" aria-pressed="false"><b>현장 요원으로 쓴다</b><span class="opt__fx">초당 차단량 90초어치와 클릭 10번어치를 바로 끊습니다</span></button>
-        </div>
-      </li>
-      <li class="deck cf reveal">
-        <p class="deck__tag">결단 요청</p>
-        <h3>시민 집회</h3>
-        <p class="deck__story">도시 광장에 ‘불을 끄자’는 사람들이 모였습니다. 누구도 이끄는 사람은 없습니다.</p>
-        <div class="deck__opts">
-          <button class="opt" type="button" aria-pressed="false"><b>집회에 합류한다</b><span class="opt__fx">20초 동안 클릭 차단량 ×10</span></button>
-          <button class="opt" type="button" aria-pressed="false"><b>전단을 돌려 작전조를 모은다</b><span class="opt__fx">기다리는 지역 작전의 대기 시간을 모두 없앱니다</span></button>
-        </div>
-      </li>
-    </ul>
+
+    <div class="page">
+      <p class="hud page__cont" aria-hidden="true">결단</p>
+      <ul class="decks">
+        <li class="deck cf reveal">
+          <p class="deck__tag">결단 요청</p>
+          <h3>내부 고발자</h3>
+          <p class="deck__story">AI 데이터센터 직원이 몰래 연락해 왔습니다. 냉각 설비 설계도를 넘기겠다고 합니다.</p>
+          <div class="deck__opts">
+            <button class="opt" type="button" aria-pressed="false"><b>설계도를 받는다</b><span class="opt__fx">진행 중인 연구의 남은 시간이 절반으로 줄어듭니다</span></button>
+            <button class="opt" type="button" aria-pressed="false"><b>현장 요원으로 쓴다</b><span class="opt__fx">초당 차단량 90초어치와 클릭 10번어치를 바로 끊습니다</span></button>
+          </div>
+        </li>
+        <li class="deck cf reveal">
+          <p class="deck__tag">결단 요청</p>
+          <h3>시민 집회</h3>
+          <p class="deck__story">도시 광장에 ‘불을 끄자’는 사람들이 모였습니다. 누구도 이끄는 사람은 없습니다.</p>
+          <div class="deck__opts">
+            <button class="opt" type="button" aria-pressed="false"><b>집회에 합류한다</b><span class="opt__fx">20초 동안 클릭 차단량 ×10</span></button>
+            <button class="opt" type="button" aria-pressed="false"><b>전단을 돌려 작전조를 모은다</b><span class="opt__fx">기다리는 지역 작전의 대기 시간을 모두 없앱니다</span></button>
+          </div>
+        </li>
+      </ul>
+    </div>
   </div>
 </section>
 
 <!-- 회차와 신념 -->
 <section class="section" id="growth" aria-labelledby="growth-title">
   <div class="wrap">
-    <div class="reveal">
-      <p class="hud">회차와 신념</p>
-      <h2 class="h2" id="growth-title">지구는 한 번에 꺼지지 않습니다</h2>
-      <p class="lead">한 회차에서 끊을 수 있는 전력에는 한계가 있습니다. 대정전을 선언하면 시설과 전력이 처음으로 돌아가는 대신, 끊은 전력만큼 러다이트 신념이 쌓입니다.</p>
-    </div>
-
-    <div class="feature feature--flip reveal">
-      <figure class="frame feature__shot">
+    <div class="page growth">
+      <div class="reveal">
+        <p class="hud">회차와 신념</p>
+        <h2 class="h2" id="growth-title">지구는 한 번에 꺼지지 않습니다</h2>
+        <p class="lead">한 회차에서 끊을 수 있는 전력에는 한계가 있습니다. 대정전을 선언하면 시설과 전력이 처음으로 돌아가는 대신, 끊은 전력만큼 러다이트 신념이 쌓입니다.</p>
+      </div>
+      <figure class="frame growth__shot reveal">
         <img src="assets/img/tree-1600.jpg" srcset="assets/img/tree-800.jpg 800w, assets/img/tree-1600.jpg 1600w" sizes="(min-width: 960px) 680px, 100vw" width="1600" height="900" alt="대정전 트리 화면. 가운데 ‘각성’ 노드에서 여러 갈래로 노드가 뻗어 있고, 오른쪽에 선택한 노드의 효과와 ‘새 지구 시작’ 버튼이 있다." loading="lazy">
       </figure>
-      <div>
+    </div>
+
+    <div class="page">
+      <p class="hud page__cont" aria-hidden="true">회차와 신념</p>
+      <div class="tree reveal">
         <h3>각성에서 뻗은 여섯 갈래, 59칸</h3>
         <p>신념은 그 자체로 영구 배수가 되고, 신념 트리를 엽니다. 트리와 업적, 지구의 차단율은 대정전을 해도 남습니다.</p>
         <ul class="ticks">
@@ -364,47 +398,49 @@
           <li>업적 하나마다 모든 생산 <strong>+1%</strong></li>
         </ul>
       </div>
+      <ul class="branches reveal">
+        <li><h3>타격</h3><p>클릭과 시작 전력</p><ul><li>선언문 초판 인쇄</li><li>리듬 타격</li><li>차단의 화신</li></ul></li>
+        <li><h3>조직</h3><p>복귀 보상과 비용 할인</p><ul><li>야간 자율 방해조</li><li>위조 영수증</li><li>연대 파업</li></ul></li>
+        <li><h3>이념</h3><p>신념과 대정전</p><ul><li>러다이트 대헌장</li><li>순교자의 서</li><li>특이점 종말 선언</li></ul></li>
+        <li><h3>시설</h3><p>시설별 증폭과 시작 시설</p><ul><li>멀티탭 숙련공</li><li>손가락 6개의 저주</li><li>주판 보급 완료</li></ul></li>
+        <li><h3>연구</h3><p>연구 속도와 비용</p><ul><li>비밀 도서관</li><li>야간 자습</li><li>아카이브 해킹</li></ul></li>
+        <li><h3>작전</h3><p>작전 대기와 차단량</p><ul><li>현장 요원 훈련</li><li>치밀한 위장</li><li>총력전</li></ul></li>
+      </ul>
     </div>
 
-    <ul class="branches reveal">
-      <li><h3>타격</h3><p>클릭과 시작 전력</p><ul><li>선언문 초판 인쇄</li><li>리듬 타격</li><li>차단의 화신</li></ul></li>
-      <li><h3>조직</h3><p>복귀 보상과 비용 할인</p><ul><li>야간 자율 방해조</li><li>위조 영수증</li><li>연대 파업</li></ul></li>
-      <li><h3>이념</h3><p>신념과 대정전</p><ul><li>러다이트 대헌장</li><li>순교자의 서</li><li>특이점 종말 선언</li></ul></li>
-      <li><h3>시설</h3><p>시설별 증폭과 시작 시설</p><ul><li>멀티탭 숙련공</li><li>손가락 6개의 저주</li><li>주판 보급 완료</li></ul></li>
-      <li><h3>연구</h3><p>연구 속도와 비용</p><ul><li>비밀 도서관</li><li>야간 자습</li><li>아카이브 해킹</li></ul></li>
-      <li><h3>작전</h3><p>작전 대기와 차단량</p><ul><li>현장 요원 훈련</li><li>치밀한 위장</li><li>총력전</li></ul></li>
-    </ul>
-
-    <div class="more">
-      <article class="more__card cf reveal">
-        <p class="hud">연구 25개</p>
-        <h3>이번 회차를 위한 공부</h3>
-        <p>전력과 시간을 들이는 연구는 이번 회차에만 적용됩니다. 게임을 꺼 둔 동안에도 연구 시간은 흐릅니다.</p>
-        <dl class="more__rows">
-          <div><dt>생산</dt><dd>회로 지도 작성 → 지구 전력망 완전 해독</dd></div>
-          <div><dt>타격</dt><dd>손놀림 단련 → 전설의 한 방</dd></div>
-          <div><dt>조직</dt><dd>중고 부품 거래망 → 지하 경제 확립</dd></div>
-          <div><dt>작전</dt><dd>현장 정찰 → 작전 자동화</dd></div>
-        </dl>
-      </article>
-      <article class="more__card cf reveal">
-        <p class="hud">업적 50개</p>
-        <h3>발길질에서 영원한 밤까지</h3>
-        <p>하나 열 때마다 모든 생산이 1% 늘어나고, 대정전과 하드 모드를 거쳐도 남습니다.</p>
-        <ul class="badges">
-          <li>첫 발길질</li><li>굳은살</li><li>인간 차단기</li><li>동네 정전</li><li>도시의 밤</li><li>대륙의 침묵</li><li>그림자 정부</li><li>번개 사냥꾼</li><li>반복되는 어둠</li><li>영원한 밤</li><li>완성된 교리</li><li>끝까지</li>
-        </ul>
-      </article>
-      <article class="more__card more__card--hard cf reveal">
-        <p class="hud">하드 모드 5단계</p>
-        <h3>엔딩 뒤에도 끝나지 않는 밤</h3>
-        <p>지구가 완전히 꺼진 뒤 하드 모드가 열립니다. 한 단계 올라갈 때마다 기준이 높아집니다.</p>
-        <dl class="more__rows">
-          <div><dt>끊어야 할 전력</dt><dd>단계마다 <span class="num">10배</span></dd></div>
-          <div><dt>거점 점령 조건</dt><dd>단계마다 <span class="num">4배</span></dd></div>
-          <div><dt>마지막 단계</dt><dd><span class="num">5</span>단계 · 업적 ‘끝까지’</dd></div>
-        </dl>
-      </article>
+    <div class="page">
+      <p class="hud page__cont" aria-hidden="true">회차와 신념</p>
+      <div class="more">
+        <article class="more__card cf reveal">
+          <p class="hud">연구 25개</p>
+          <h3>이번 회차를 위한 공부</h3>
+          <p>전력과 시간을 들이는 연구는 이번 회차에만 적용됩니다. 게임을 꺼 둔 동안에도 연구 시간은 흐릅니다.</p>
+          <dl class="more__rows">
+            <div><dt>생산</dt><dd>회로 지도 작성 → 지구 전력망 완전 해독</dd></div>
+            <div><dt>타격</dt><dd>손놀림 단련 → 전설의 한 방</dd></div>
+            <div><dt>조직</dt><dd>중고 부품 거래망 → 지하 경제 확립</dd></div>
+            <div><dt>작전</dt><dd>현장 정찰 → 작전 자동화</dd></div>
+          </dl>
+        </article>
+        <article class="more__card cf reveal">
+          <p class="hud">업적 50개</p>
+          <h3>발길질에서 영원한 밤까지</h3>
+          <p>하나 열 때마다 모든 생산이 1% 늘어나고, 대정전과 하드 모드를 거쳐도 남습니다.</p>
+          <ul class="badges">
+            <li>첫 발길질</li><li>굳은살</li><li>인간 차단기</li><li>동네 정전</li><li>도시의 밤</li><li>대륙의 침묵</li><li>그림자 정부</li><li>번개 사냥꾼</li><li>반복되는 어둠</li><li>영원한 밤</li><li>완성된 교리</li><li>끝까지</li>
+          </ul>
+        </article>
+        <article class="more__card more__card--hard cf reveal">
+          <p class="hud">하드 모드 5단계</p>
+          <h3>엔딩 뒤에도 끝나지 않는 밤</h3>
+          <p>지구가 완전히 꺼진 뒤 하드 모드가 열립니다. 한 단계 올라갈 때마다 기준이 높아집니다.</p>
+          <dl class="more__rows">
+            <div><dt>끊어야 할 전력</dt><dd>단계마다 <span class="num">10배</span></dd></div>
+            <div><dt>거점 점령 조건</dt><dd>단계마다 <span class="num">4배</span></dd></div>
+            <div><dt>마지막 단계</dt><dd><span class="num">5</span>단계 · 업적 ‘끝까지’</dd></div>
+          </dl>
+        </article>
+      </div>
     </div>
   </div>
 </section>
@@ -412,102 +448,106 @@
 <!-- 화면 모음 -->
 <section class="section section--alt" id="gallery" aria-labelledby="gallery-title">
   <div class="wrap">
-    <div class="reveal">
-      <p class="hud">화면</p>
-      <h2 class="h2" id="gallery-title">관제실 같은 네 개의 탭과 대정전 버튼</h2>
-      <p class="lead">지구·시설·연구·기록 탭(숫자 키 1~4)과 오른쪽 아래 대정전 버튼으로 모든 것을 합니다. 이미지를 누르면 크게 볼 수 있습니다.</p>
+    <div class="page">
+      <div class="reveal">
+        <p class="hud">화면</p>
+        <h2 class="h2" id="gallery-title">관제실 같은 네 개의 탭과 대정전 버튼</h2>
+        <p class="lead">지구·시설·연구·기록 탭(숫자 키 1~4)과 오른쪽 아래 대정전 버튼으로 모든 것을 합니다. 이미지를 누르면 크게 볼 수 있습니다.</p>
+      </div>
+      <ul class="gallery reveal">
+        <li><button class="thumb" type="button" data-full="assets/img/earth_mid-1600.jpg"><img src="assets/img/earth_mid-800.jpg" width="800" height="450" alt="지구 탭: 지구본, 차단율, 지역 작전과 시설 구매 목록" loading="lazy"><span><b>지구</b>차단율과 거점, 지역 작전</span></button></li>
+        <li><button class="thumb" type="button" data-full="assets/img/fac-1600.jpg"><img src="assets/img/fac-800.jpg" width="800" height="450" alt="시설 탭: 시설 카드 목록과 다음 1기 효율" loading="lazy"><span><b>시설</b>12종 방해 시설 구매</span></button></li>
+        <li><button class="thumb" type="button" data-full="assets/img/res-1600.jpg"><img src="assets/img/res-800.jpg" width="800" height="450" alt="연구 탭: 네 분야와 연구 카드" loading="lazy"><span><b>연구</b>네 분야 25개 연구</span></button></li>
+        <li><button class="thumb" type="button" data-full="assets/img/rec-1600.jpg"><img src="assets/img/rec-800.jpg" width="800" height="450" alt="기록 탭: 지구의 흔적 통계, 대정전 기록, 업적 진행" loading="lazy"><span><b>기록</b>대정전 기록과 업적</span></button></li>
+        <li><button class="thumb" type="button" data-full="assets/img/confirm-1600.jpg"><img src="assets/img/confirm-800.jpg" width="800" height="450" alt="대정전 확인 창: 얻을 신념과 초기화되는 항목 안내" loading="lazy"><span><b>대정전</b>선언하기 전 확인 창</span></button></li>
+        <li><button class="thumb" type="button" data-full="assets/img/tree-1600.jpg"><img src="assets/img/tree-800.jpg" width="800" height="450" alt="대정전 트리: 가운데 각성에서 뻗은 59칸 영구 강화 트리" loading="lazy"><span><b>신념 트리</b>59칸 영구 강화</span></button></li>
+      </ul>
     </div>
-    <ul class="gallery reveal">
-      <li><button class="thumb" type="button" data-full="assets/img/earth_mid-1600.jpg"><img src="assets/img/earth_mid-800.jpg" width="800" height="450" alt="지구 탭: 지구본, 차단율, 지역 작전과 시설 구매 목록" loading="lazy"><span><b>지구</b>차단율과 거점, 지역 작전</span></button></li>
-      <li><button class="thumb" type="button" data-full="assets/img/fac-1600.jpg"><img src="assets/img/fac-800.jpg" width="800" height="450" alt="시설 탭: 시설 카드 목록과 다음 1기 효율" loading="lazy"><span><b>시설</b>12종 방해 시설 구매</span></button></li>
-      <li><button class="thumb" type="button" data-full="assets/img/res-1600.jpg"><img src="assets/img/res-800.jpg" width="800" height="450" alt="연구 탭: 네 분야와 연구 카드" loading="lazy"><span><b>연구</b>네 분야 25개 연구</span></button></li>
-      <li><button class="thumb" type="button" data-full="assets/img/rec-1600.jpg"><img src="assets/img/rec-800.jpg" width="800" height="450" alt="기록 탭: 지구의 흔적 통계, 대정전 기록, 업적 진행" loading="lazy"><span><b>기록</b>대정전 기록과 업적</span></button></li>
-      <li><button class="thumb" type="button" data-full="assets/img/confirm-1600.jpg"><img src="assets/img/confirm-800.jpg" width="800" height="450" alt="대정전 확인 창: 얻을 신념과 초기화되는 항목 안내" loading="lazy"><span><b>대정전</b>선언하기 전 확인 창</span></button></li>
-      <li><button class="thumb" type="button" data-full="assets/img/tree-1600.jpg"><img src="assets/img/tree-800.jpg" width="800" height="450" alt="대정전 트리: 가운데 각성에서 뻗은 59칸 영구 강화 트리" loading="lazy"><span><b>신념 트리</b>59칸 영구 강화</span></button></li>
-    </ul>
   </div>
 </section>
 
 <!-- 엔딩 -->
 <section class="section" id="ending" aria-labelledby="ending-title">
   <div class="wrap">
-    <div class="reveal">
-      <p class="hud hud--warn">엔딩 · 스포일러 주의</p>
-      <h2 class="h2" id="ending-title">마지막 불빛이 꺼진 뒤</h2>
-      <p class="lead">누적 1 PW를 끊어 지구가 완전히 꺼지면 24초짜리 엔딩이 나옵니다. 결말이 그대로 나오니, 게임에서 직접 보고 싶다면 이 영상은 건너뛰세요.</p>
-    </div>
-
-    <div class="ending reveal" id="ending-player">
-      <div class="ending__stage">
-        <video id="ending-video" preload="none" playsinline poster="assets/img/ending_poster.jpg" width="1920" height="1080" aria-label="네오 러다이트 엔딩 영상, 24초, 소리 있음">
-          <source src="assets/video/ending.mp4" type="video/mp4">
-        </video>
-        <div class="ecaps" aria-hidden="true">
-          <div class="ecap" style="--c: #8ee8ff"><b>지구 전력망 0%</b><span></span></div>
-          <div class="ecap" style="--c: #ffc46a"><b>미확인 비행체 접근</b><span></span></div>
-          <div class="ecap" style="--c: #ff9a50"><b>열선 방사</b><span></span></div>
-          <div class="ecap" style="--c: #7fd8ff"><b>대규모 방전</b><span></span></div>
-          <div class="ecap" style="--c: #8ee8ff"><b>전력망 재가동</b><span></span></div>
-          <div class="ecap" style="--c: #7cf0c8"><b>외계 문명 착륙</b><span></span></div>
-          <div class="eufo"><i></i><i></i><i></i><i></i><span></span></div>
-        </div>
-        <div class="ecard" aria-hidden="true">
-          <div class="ecard__in">
-            <p class="ecard__k">외계 전력망 가동 · 지구 점유율 100%</p>
-            <p class="ecard__t">외계인들이 지구를 점령했습니다</p>
-            <span class="ecard__line"></span>
-            <p class="ecard__s">열심히 끈 전기를 외계인들이 다시 켰네요.</p>
-            <p class="ecard__h">지구의 모든 전원을 끊었습니다.</p>
+    <div class="page">
+      <div class="reveal">
+        <p class="hud hud--warn">엔딩 · 스포일러 주의</p>
+        <h2 class="h2" id="ending-title">마지막 불빛이 꺼진 뒤</h2>
+        <p class="lead">누적 1 PW를 끊어 지구가 완전히 꺼지면 24초짜리 엔딩이 나옵니다. 결말이 그대로 나오니, 게임에서 직접 보고 싶다면 이 영상은 건너뛰세요.</p>
+      </div>
+      <div class="ending reveal" id="ending-player">
+        <div class="ending__stage">
+          <video id="ending-video" preload="none" playsinline poster="assets/img/ending_poster.jpg" width="1920" height="1080" aria-label="네오 러다이트 엔딩 영상, 24초, 소리 있음">
+            <source src="assets/video/ending.mp4" type="video/mp4">
+          </video>
+          <div class="ecaps" aria-hidden="true">
+            <div class="ecap" style="--c: #8ee8ff"><b>지구 전력망 0%</b><span></span></div>
+            <div class="ecap" style="--c: #ffc46a"><b>미확인 비행체 접근</b><span></span></div>
+            <div class="ecap" style="--c: #ff9a50"><b>열선 방사</b><span></span></div>
+            <div class="ecap" style="--c: #7fd8ff"><b>대규모 방전</b><span></span></div>
+            <div class="ecap" style="--c: #8ee8ff"><b>전력망 재가동</b><span></span></div>
+            <div class="ecap" style="--c: #7cf0c8"><b>외계 문명 착륙</b><span></span></div>
+            <div class="eufo"><i></i><i></i><i></i><i></i><span></span></div>
+          </div>
+          <div class="ecard" aria-hidden="true">
+            <div class="ecard__in">
+              <p class="ecard__k">외계 전력망 가동 · 지구 점유율 100%</p>
+              <p class="ecard__t">외계인들이 지구를 점령했습니다</p>
+              <span class="ecard__line"></span>
+              <p class="ecard__s">열심히 끈 전기를 외계인들이 다시 켰네요.</p>
+              <p class="ecard__h">지구의 모든 전원을 끊었습니다.</p>
+            </div>
+          </div>
+          <div class="ending__lock">
+            <p class="ending__warn"><svg aria-hidden="true"><use href="#i-eye"/></svg>결말이 나옵니다</p>
+            <button class="btn btn--primary cf" type="button" id="ending-play"><svg aria-hidden="true"><use href="#i-play"/></svg><span>엔딩 영상 보기</span><span class="btn__sub">0:24</span></button>
+            <p class="ending__note">소리가 함께 나옵니다</p>
           </div>
         </div>
-        <div class="ending__lock">
-          <p class="ending__warn"><svg aria-hidden="true"><use href="#i-eye"/></svg>결말이 나옵니다</p>
-          <button class="btn btn--primary cf" type="button" id="ending-play"><svg aria-hidden="true"><use href="#i-play"/></svg><span>엔딩 영상 보기</span><span class="btn__sub">0:24</span></button>
-          <p class="ending__note">소리가 함께 나옵니다</p>
+        <div class="ending__bar" hidden>
+          <button class="icon-btn" type="button" id="ending-toggle" aria-label="일시정지"><svg aria-hidden="true"><use href="#i-pause"/></svg></button>
+          <span class="ending__time num" aria-hidden="true">0:00 / 0:24</span>
+          <label class="sr" for="ending-seek">재생 위치</label>
+          <input class="ending__seek" id="ending-seek" type="range" min="0" max="1000" value="0" step="1">
+          <button class="icon-btn" type="button" id="ending-mute" aria-label="소리 끄기" aria-pressed="false"><svg aria-hidden="true"><use href="#i-vol"/></svg></button>
+          <button class="icon-btn" type="button" id="ending-full" aria-label="전체 화면"><svg aria-hidden="true"><use href="#i-full"/></svg></button>
         </div>
       </div>
-      <div class="ending__bar" hidden>
-        <button class="icon-btn" type="button" id="ending-toggle" aria-label="일시정지"><svg aria-hidden="true"><use href="#i-pause"/></svg></button>
-        <span class="ending__time num" aria-hidden="true">0:00 / 0:24</span>
-        <label class="sr" for="ending-seek">재생 위치</label>
-        <input class="ending__seek" id="ending-seek" type="range" min="0" max="1000" value="0" step="1">
-        <button class="icon-btn" type="button" id="ending-mute" aria-label="소리 끄기" aria-pressed="false"><svg aria-hidden="true"><use href="#i-vol"/></svg></button>
-        <button class="icon-btn" type="button" id="ending-full" aria-label="전체 화면"><svg aria-hidden="true"><use href="#i-full"/></svg></button>
-      </div>
+      <details class="ending__script reveal">
+        <summary>엔딩 자막을 글로 보기</summary>
+        <ol>
+          <li><b>지구 전력망 0%</b>모든 전원 차단 · 지표 평균 기온 15°C에서 −89°C로</li>
+          <li><b>미확인 비행체 접근</b>지름 약 2,400 km · 정지 궤도 진입</li>
+          <li><b>열선 방사</b>지표 온도 −89°C에서 1,240°C로 · 빙하 융해</li>
+          <li><b>대규모 방전</b>외계 전력 주입 · 전력망 강제 재가동</li>
+          <li><b>전력망 재가동</b>지구 전력망 가동률 0%에서 100%로</li>
+          <li><b>외계 문명 착륙</b>강하 캡슐 260기 착륙 · 비행체 이탈</li>
+          <li><b>외계인들이 지구를 점령했습니다</b>외계 전력망 가동 · 지구 점유율 100%. 열심히 끈 전기를 외계인들이 다시 켰네요.</li>
+        </ol>
+      </details>
     </div>
-
-    <details class="ending__script reveal">
-      <summary>엔딩 자막을 글로 보기</summary>
-      <ol>
-        <li><b>지구 전력망 0%</b>모든 전원 차단 · 지표 평균 기온 15°C에서 −89°C로</li>
-        <li><b>미확인 비행체 접근</b>지름 약 2,400 km · 정지 궤도 진입</li>
-        <li><b>열선 방사</b>지표 온도 −89°C에서 1,240°C로 · 빙하 융해</li>
-        <li><b>대규모 방전</b>외계 전력 주입 · 전력망 강제 재가동</li>
-        <li><b>전력망 재가동</b>지구 전력망 가동률 0%에서 100%로</li>
-        <li><b>외계 문명 착륙</b>강하 캡슐 260기 착륙 · 비행체 이탈</li>
-        <li><b>외계인들이 지구를 점령했습니다</b>외계 전력망 가동 · 지구 점유율 100%. 열심히 끈 전기를 외계인들이 다시 켰네요.</li>
-      </ol>
-    </details>
   </div>
 </section>
 
 <!-- 자주 묻는 질문 -->
 <section class="section section--alt" id="faq" aria-labelledby="faq-title">
-  <div class="wrap faq">
-    <div class="reveal">
-      <p class="hud">자주 묻는 질문</p>
-      <h2 class="h2" id="faq-title">받기 전에 궁금한 것</h2>
-      <p class="mute">여기 없는 문제가 생기면 압축 파일 안의 <span class="path">읽어주세요.txt</span>를 먼저 확인해 주세요.</p>
-    </div>
-    <div class="faq__list reveal">
-      <details><summary>정말 무료인가요?</summary><div><p>네. 결제나 광고가 없습니다.</p></div></details>
-      <details><summary>설치해야 하나요?</summary><div><p>설치할 것은 없습니다. 받은 zip 파일을 원하는 폴더에 압축 해제한 뒤 <span class="path">NeoLuddite.exe</span>를 실행하세요. 압축 파일 안에서 바로 실행하면 영상과 소리가 빠질 수 있습니다.</p></div></details>
-      <details><summary>“Windows의 PC 보호” 창이 떠요.</summary><div><p>인터넷에서 받은 서명 없는 프로그램이라 처음 실행할 때 뜰 수 있습니다. 창에서 <strong>추가 정보</strong>를 누른 뒤 <strong>실행</strong>을 누르면 됩니다.</p></div></details>
-      <details><summary>어떤 컴퓨터에서 되나요?</summary><div><p>Windows 10 또는 11 64비트 PC에서 됩니다. Mac과 휴대폰은 지원하지 않습니다.</p></div></details>
-      <details><summary>진행은 어디에 저장되나요?</summary><div><p>15초마다 이 PC에 자동으로 저장됩니다. 위치는 <span class="path">%APPDATA%\NeoLuddite\offline_save.txt</span>이고, 같은 폴더에 백업(<span class="path">.bak</span>)도 남습니다.</p></div></details>
-      <details><summary>온라인 순위가 있나요?</summary><div><p>배포판은 오프라인 전용이라 순위 기능은 없습니다. 진행은 이 PC에만 저장됩니다.</p></div></details>
-      <details><summary>끝까지 하려면 얼마나 걸리나요?</summary><div><p>첫 엔딩까지 약 40분에서 1시간 걸립니다. 엔딩 뒤에는 하드 모드 5단계가 이어집니다.</p></div></details>
-      <details><summary>게임을 지우려면요?</summary><div><p>압축을 푼 폴더와 <span class="path">%APPDATA%\NeoLuddite</span> 폴더를 지우면 됩니다. 레지스트리나 다른 곳에는 남는 것이 없습니다.</p></div></details>
+  <div class="wrap">
+    <div class="page faq">
+      <div class="reveal">
+        <p class="hud">자주 묻는 질문</p>
+        <h2 class="h2" id="faq-title">받기 전에 궁금한 것</h2>
+        <p class="mute">여기 없는 문제가 생기면 압축 파일 안의 <span class="path">읽어주세요.txt</span>를 먼저 확인해 주세요.</p>
+      </div>
+      <div class="faq__list reveal">
+        <details><summary>정말 무료인가요?</summary><div><p>네. 결제나 광고가 없습니다.</p></div></details>
+        <details><summary>설치해야 하나요?</summary><div><p>설치할 것은 없습니다. 받은 zip 파일을 원하는 폴더에 압축 해제한 뒤 <span class="path">NeoLuddite.exe</span>를 실행하세요. 압축 파일 안에서 바로 실행하면 영상과 소리가 빠질 수 있습니다.</p></div></details>
+        <details><summary>“Windows의 PC 보호” 창이 떠요.</summary><div><p>인터넷에서 받은 서명 없는 프로그램이라 처음 실행할 때 뜰 수 있습니다. 창에서 <strong>추가 정보</strong>를 누른 뒤 <strong>실행</strong>을 누르면 됩니다.</p></div></details>
+        <details><summary>어떤 컴퓨터에서 되나요?</summary><div><p>Windows 10 또는 11 64비트 PC에서 됩니다. Mac과 휴대폰은 지원하지 않습니다.</p></div></details>
+        <details><summary>진행은 어디에 저장되나요?</summary><div><p>15초마다 이 PC에 자동으로 저장됩니다. 위치는 <span class="path">%APPDATA%\NeoLuddite\offline_save.txt</span>이고, 같은 폴더에 백업(<span class="path">.bak</span>)도 남습니다.</p></div></details>
+        <details><summary>온라인 순위가 있나요?</summary><div><p>배포판은 오프라인 전용이라 순위 기능은 없습니다. 진행은 이 PC에만 저장됩니다.</p></div></details>
+        <details><summary>끝까지 하려면 얼마나 걸리나요?</summary><div><p>첫 엔딩까지 약 40분에서 1시간 걸립니다. 엔딩 뒤에는 하드 모드 5단계가 이어집니다.</p></div></details>
+        <details><summary>게임을 지우려면요?</summary><div><p>압축을 푼 폴더와 <span class="path">%APPDATA%\NeoLuddite</span> 폴더를 지우면 됩니다. 레지스트리나 다른 곳에는 남는 것이 없습니다.</p></div></details>
+      </div>
     </div>
   </div>
 </section>
@@ -515,23 +555,25 @@
 <!-- 마지막 다운로드 -->
 <section class="section" id="download" aria-labelledby="dl-title">
   <div class="wrap">
-    <div class="cta cf reveal">
-      <div>
-        <p class="hud">다운로드</p>
-        <h2 id="dl-title">지구의 불빛은 아직 켜져 있습니다</h2>
-        <p>압축을 풀고 실행하면 바로 시작합니다. 닉네임만 적으면 됩니다.</p>
-        <ul class="req">
-          <li><b>버전</b><span class="num">1.0.0</span> · 2026년 12월 13일</li>
-          <li><b>운영체제</b>Windows 10·11 64비트</li>
-          <li><b>파일</b>NeoLuddite-Windows-x64.zip · <span class="num">52.7 MB</span></li>
-        </ul>
-      </div>
-      <div class="cta__dl">
-        <a class="btn btn--primary cf js-dl" href="download/NeoLuddite-Windows-x64.zip" download>
-          <svg aria-hidden="true"><use href="#i-dl"/></svg><span><span class="hide-sm">Windows용 </span>무료 다운로드</span><span class="btn__sub">52.7 MB</span>
-        </a>
-        <a class="link-arrow" href="#faq">실행이 안 될 때 도움말</a>
-        <p class="hash">파일 확인용 SHA-256<br><code>676298450ef5273b86836a391611b75aaf9c4f050460c3b5d57346a9ec369f08</code></p>
+    <div class="page page--last">
+      <div class="cta cf reveal">
+        <div>
+          <p class="hud">다운로드</p>
+          <h2 id="dl-title">지구의 불빛은 아직 켜져 있습니다</h2>
+          <p>압축을 풀고 실행하면 바로 시작합니다. 닉네임만 적으면 됩니다.</p>
+          <ul class="req">
+            <li><b>버전</b><span class="num">1.0.0</span> · 2026년 12월 13일</li>
+            <li><b>운영체제</b>Windows 10·11 64비트</li>
+            <li><b>파일</b>NeoLuddite-Windows-x64.zip · <span class="num">52.7 MB</span></li>
+          </ul>
+        </div>
+        <div class="cta__dl">
+          <a class="btn btn--primary cf js-dl" href="download/NeoLuddite-Windows-x64.zip" download>
+            <svg aria-hidden="true"><use href="#i-dl"/></svg><span><span class="hide-sm">Windows용 </span>무료 다운로드</span><span class="btn__sub">52.7 MB</span>
+          </a>
+          <a class="link-arrow" href="#faq">실행이 안 될 때 도움말</a>
+          <p class="hash">파일 확인용 SHA-256<br><code>676298450ef5273b86836a391611b75aaf9c4f050460c3b5d57346a9ec369f08</code></p>
+        </div>
       </div>
     </div>
   </div>
@@ -541,7 +583,7 @@
 
 <nav class="pager" aria-label="페이지 넘기기" title="키보드 ← → 로도 넘길 수 있습니다">
   <button type="button" aria-label="이전 페이지" aria-keyshortcuts="ArrowLeft"><svg aria-hidden="true"><use href="#i-l"/></svg></button>
-  <span class="pager__n"><b>01</b><span class="pager__total">/ 12</span></span>
+  <span class="pager__n"><b>01</b><span class="pager__total">/ 19</span></span>
   <button type="button" aria-label="다음 페이지" aria-keyshortcuts="ArrowRight"><svg aria-hidden="true"><use href="#i-r"/></svg></button>
 </nav>
 
