@@ -335,6 +335,54 @@ ul, ol { margin: 0; padding: 0; }
 .badges { list-style: none; display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s4); }
 .badges li { padding: 3px var(--s3); font-size: var(--fs-13); color: var(--ink); background: var(--panel-2); border: 1px solid var(--line-2); }
 
+/* 엔딩 영상: 게임처럼 영상 위에 관제 화면 자막과 마지막 화면 글을 얹는다 (좌표는 게임의 1920x1080 기준) */
+.hud--warn { color: var(--ember); }
+.ending { margin-top: var(--s7); }
+.ending__stage { --u: calc(100cqw / 1920); container-type: inline-size; position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #000; border: 1px solid var(--line); }
+.ending__stage video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ending.is-on .ending__stage video { cursor: pointer; }
+.ecaps, .ecard { position: absolute; inset: 0; pointer-events: none; }
+.ecap { position: absolute; left: calc((138 + var(--slide, 0)) / 1920 * 100%); top: calc(846 / 1080 * 100%); display: grid; gap: max(1px, calc(4 * var(--u))); opacity: 0; white-space: nowrap; }
+.ecap::before { content: ""; position: absolute; left: calc(-18 * var(--u)); top: 0.15em; bottom: 0; width: max(2px, calc(3 * var(--u))); background: var(--c); }
+.ecap::after { content: ""; position: absolute; left: 0; top: calc(100% + max(3px, calc(8 * var(--u)))); width: calc(var(--lw, 0) * var(--u)); height: max(1px, calc(1.5 * var(--u))); background: linear-gradient(90deg, var(--c), transparent); }
+.ecap b { font: 700 max(12px, calc(34 * var(--u)))/1.2 var(--kr); color: #f4f8ff; text-shadow: 0 0 2px rgb(0 0 0 / .8), 2px 2px 0 rgb(0 0 0 / .55); }
+.ecap span { font: 400 max(10px, calc(16 * var(--u)))/1.4 var(--kr); color: var(--c); text-shadow: 0 0 2px rgb(0 0 0 / .9), 1px 1px 0 rgb(0 0 0 / .6); font-variant-numeric: tabular-nums; }
+.eufo { --c: #ffc46a; --bw: max(1.5px, calc(2 * var(--u))); position: absolute; opacity: 0; }
+.eufo i { position: absolute; width: calc(24 * var(--u)); height: calc(24 * var(--u)); border: 0 solid var(--c); }
+.eufo i:nth-child(1) { left: 0; top: 0; border-top-width: var(--bw); border-left-width: var(--bw); }
+.eufo i:nth-child(2) { right: 0; top: 0; border-top-width: var(--bw); border-right-width: var(--bw); }
+.eufo i:nth-child(3) { left: 0; bottom: 0; border-bottom-width: var(--bw); border-left-width: var(--bw); }
+.eufo i:nth-child(4) { right: 0; bottom: 0; border-bottom-width: var(--bw); border-right-width: var(--bw); }
+.eufo span { position: absolute; left: calc(100% + 12 * var(--u)); top: 0; font: 700 max(10px, calc(14 * var(--u)))/1.4 var(--kr); color: var(--c); white-space: nowrap; text-shadow: 1px 1px 0 rgb(0 0 0 / .6); }
+.ecard { --al: 0; opacity: var(--al); background: linear-gradient(90deg, rgb(2 4 7 / .5), rgb(2 4 7 / .26) 20.8%, rgb(2 4 7 / .08) 41.7%, transparent 61.5%); }
+.ecard__in { position: absolute; left: calc(130 / 1920 * 100%); top: calc(250 / 1080 * 100%); transform: translateY(calc(12 * (1 - var(--al)) * var(--u))); }
+.ecard p { margin: 0; text-shadow: 1px 1px 0 rgb(0 0 0 / .5); }
+.ecard__k { font: 700 max(10px, calc(17 * var(--u)))/1.4 var(--kr); color: rgb(124 240 200); }
+.ecard__t { margin-top: calc(12 * var(--u)) !important; font: 700 max(15px, calc(52 * var(--u)))/1.25 var(--kr); color: rgb(240 244 240); letter-spacing: -0.01em; white-space: nowrap; }
+.ecard__line { display: block; margin: max(4px, calc(14 * var(--u))) 0; width: calc(420 * var(--al) * var(--u)); height: max(1px, calc(1.5 * var(--u))); background: linear-gradient(90deg, #7cf0c8, transparent); }
+.ecard__s { font: 400 max(11px, calc(24 * var(--u)))/1.45 var(--kr); color: rgb(170 226 255); }
+.ecard__h { margin-top: max(4px, calc(22 * var(--u))) !important; font: 400 max(10px, calc(19 * var(--u)))/1.45 var(--kr); color: rgb(160 170 166); }
+.ending__lock { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s3); padding: var(--s4); text-align: center; background: radial-gradient(closest-side, rgb(2 4 7 / .55), rgb(2 4 7 / .25)); }
+.ending__warn { display: inline-flex; align-items: center; gap: var(--s2); margin: 0; padding: 2px var(--s3); border: 1.5px solid var(--ember); color: var(--ember); background: rgb(5 11 20 / .7); font-size: var(--fs-13); font-weight: 700; letter-spacing: 0.04em; }
+.ending__warn svg { width: 16px; height: 16px; }
+.ending__note { margin: 0; color: var(--mute); font-size: var(--fs-13); text-shadow: 0 1px 2px #000; }
+.ending.is-on .ending__lock { display: none; }
+.ending__bar { display: flex; align-items: center; gap: var(--s3); padding: var(--s2); background: var(--panel); border: 1px solid var(--line); border-top: 0; }
+.ending__bar[hidden] { display: none; }
+.ending__bar .icon-btn svg { width: 20px; height: 20px; }
+.ending__bar .icon-btn[aria-pressed="true"] { color: var(--ember); }
+.ending__time { min-width: 6.2em; color: var(--mute); font-size: var(--fs-15); font-variant-numeric: tabular-nums; }
+.ending__seek { flex: 1; min-width: 0; height: 44px; margin: 0; accent-color: var(--ember); cursor: pointer; }
+@media (max-width: 480px) { .ending__time { display: none; } .ending__lock .btn--primary { min-height: 48px; } .ending__note { display: none; } }
+.ending:fullscreen { display: flex; flex-direction: column; justify-content: center; align-items: center; margin: 0; background: #000; }
+.ending:fullscreen .ending__stage, .ending:fullscreen .ending__bar { width: min(100vw, calc((100vh - 62px) * 16 / 9)); }
+.ending:fullscreen .ending__stage { border: 0; }
+.ending__script { margin-top: var(--s5); max-width: 52em; }
+.ending__script summary { cursor: pointer; color: var(--cyan); font-size: var(--fs-15); font-weight: 600; padding: var(--s2) 0; }
+.ending__script ol { list-style: none; display: grid; gap: var(--s2); margin-top: var(--s3); padding: var(--s4) var(--s5); background: var(--panel); border: 1px solid var(--line); }
+.ending__script li { display: grid; gap: 2px; color: var(--mute); font-size: var(--fs-15); }
+.ending__script li b { color: var(--ink); font-weight: 600; }
+
 /* 자주 묻는 질문 */
 .faq { display: grid; gap: var(--s7); }
 @media (min-width: 960px) { .faq { grid-template-columns: 4fr 7fr; gap: var(--s8); } }

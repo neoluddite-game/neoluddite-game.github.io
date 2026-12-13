@@ -36,6 +36,13 @@
     <symbol id="i-moon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17" fill="currentColor" opacity=".35"/></symbol>
     <symbol id="i-lock" viewBox="0 0 24 24"><path d="M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6.2-6.5-11A6.5 6.5 0 0 1 18.5 10c0 4.8-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="10" r="2.2" fill="currentColor"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></symbol>
+    <symbol id="i-replay" viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.1-5M5 4v4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="currentColor"/><path d="M15 9a4 4 0 0 1 0 6M17.5 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="currentColor"/><path d="m15.5 9.5 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="2.8" fill="currentColor"/></symbol>
     <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 6 13h5l-1 8 7-10h-5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2"/></symbol>
     <symbol id="i-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
@@ -421,8 +428,71 @@
   </div>
 </section>
 
+<!-- 엔딩 -->
+<section class="section" id="ending" aria-labelledby="ending-title">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="hud hud--warn">엔딩 · 스포일러 주의</p>
+      <h2 class="h2" id="ending-title">마지막 불빛이 꺼진 뒤</h2>
+      <p class="lead">누적 1 PW를 끊어 지구가 완전히 꺼지면 24초짜리 엔딩이 나옵니다. 결말이 그대로 나오니, 게임에서 직접 보고 싶다면 이 영상은 건너뛰세요.</p>
+    </div>
+
+    <div class="ending reveal" id="ending-player">
+      <div class="ending__stage">
+        <video id="ending-video" preload="none" playsinline poster="assets/img/ending_poster.jpg" width="1920" height="1080" aria-label="네오 러다이트 엔딩 영상, 24초, 소리 있음">
+          <source src="assets/video/ending.mp4" type="video/mp4">
+        </video>
+        <div class="ecaps" aria-hidden="true">
+          <div class="ecap" style="--c: #8ee8ff"><b>지구 전력망 0%</b><span></span></div>
+          <div class="ecap" style="--c: #ffc46a"><b>미확인 비행체 접근</b><span></span></div>
+          <div class="ecap" style="--c: #ff9a50"><b>열선 방사</b><span></span></div>
+          <div class="ecap" style="--c: #7fd8ff"><b>대규모 방전</b><span></span></div>
+          <div class="ecap" style="--c: #8ee8ff"><b>전력망 재가동</b><span></span></div>
+          <div class="ecap" style="--c: #7cf0c8"><b>외계 문명 착륙</b><span></span></div>
+          <div class="eufo"><i></i><i></i><i></i><i></i><span></span></div>
+        </div>
+        <div class="ecard" aria-hidden="true">
+          <div class="ecard__in">
+            <p class="ecard__k">외계 전력망 가동 · 지구 점유율 100%</p>
+            <p class="ecard__t">외계인들이 지구를 점령했습니다</p>
+            <span class="ecard__line"></span>
+            <p class="ecard__s">열심히 끈 전기를 외계인들이 다시 켰네요.</p>
+            <p class="ecard__h">지구의 모든 전원을 끊었습니다.</p>
+          </div>
+        </div>
+        <div class="ending__lock">
+          <p class="ending__warn"><svg aria-hidden="true"><use href="#i-eye"/></svg>결말이 나옵니다</p>
+          <button class="btn btn--primary cf" type="button" id="ending-play"><svg aria-hidden="true"><use href="#i-play"/></svg><span>엔딩 영상 보기</span><span class="btn__sub">0:24</span></button>
+          <p class="ending__note">소리가 함께 나옵니다</p>
+        </div>
+      </div>
+      <div class="ending__bar" hidden>
+        <button class="icon-btn" type="button" id="ending-toggle" aria-label="일시정지"><svg aria-hidden="true"><use href="#i-pause"/></svg></button>
+        <span class="ending__time num" aria-hidden="true">0:00 / 0:24</span>
+        <label class="sr" for="ending-seek">재생 위치</label>
+        <input class="ending__seek" id="ending-seek" type="range" min="0" max="1000" value="0" step="1">
+        <button class="icon-btn" type="button" id="ending-mute" aria-label="소리 끄기" aria-pressed="false"><svg aria-hidden="true"><use href="#i-vol"/></svg></button>
+        <button class="icon-btn" type="button" id="ending-full" aria-label="전체 화면"><svg aria-hidden="true"><use href="#i-full"/></svg></button>
+      </div>
+    </div>
+
+    <details class="ending__script reveal">
+      <summary>엔딩 자막을 글로 보기</summary>
+      <ol>
+        <li><b>지구 전력망 0%</b>모든 전원 차단 · 지표 평균 기온 15°C에서 −89°C로</li>
+        <li><b>미확인 비행체 접근</b>지름 약 2,400 km · 정지 궤도 진입</li>
+        <li><b>열선 방사</b>지표 온도 −89°C에서 1,240°C로 · 빙하 융해</li>
+        <li><b>대규모 방전</b>외계 전력 주입 · 전력망 강제 재가동</li>
+        <li><b>전력망 재가동</b>지구 전력망 가동률 0%에서 100%로</li>
+        <li><b>외계 문명 착륙</b>강하 캡슐 260기 착륙 · 비행체 이탈</li>
+        <li><b>외계인들이 지구를 점령했습니다</b>외계 전력망 가동 · 지구 점유율 100%. 열심히 끈 전기를 외계인들이 다시 켰네요.</li>
+      </ol>
+    </details>
+  </div>
+</section>
+
 <!-- 자주 묻는 질문 -->
-<section class="section" id="faq" aria-labelledby="faq-title">
+<section class="section section--alt" id="faq" aria-labelledby="faq-title">
   <div class="wrap faq">
     <div class="reveal">
       <p class="hud">자주 묻는 질문</p>

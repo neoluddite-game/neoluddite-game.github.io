@@ -1,4 +1,4 @@
-// 네오 러다이트 소개 사이트: 상단 막대, 나타나기, 지구 비교, 결단 고르기, 작전 지도, 화면 크게 보기
+// 네오 러다이트 소개 사이트: 상단 막대, 나타나기, 지구 비교, 결단 고르기, 작전 지도, 엔딩 영상, 화면 크게 보기
 (function () {
   'use strict';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -53,6 +53,107 @@
     row.addEventListener('mouseenter', function () { on(true); });
     row.addEventListener('mouseleave', function () { on(false); });
   });
+
+  // 엔딩 영상: 누르기 전에는 스포일러 경고만. 재생하면 게임과 같은 시각에 관제 화면 자막, UFO 조준 꺾쇠, 마지막 화면 글을 띄운다.
+  var ep = document.getElementById('ending-player');
+  var ev = document.getElementById('ending-video');
+  if (ep && ev) {
+    var cl = function (v) { return v < 0 ? 0 : (v > 1 ? 1 : v); };
+    var sm = function (a, b, x) { var t = cl((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+    var oc = function (t) { t = cl(t); var u = 1 - t; return 1 - u * u * u; };
+    var thou = function (n) { return String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',').replace(/^/, n < 0 ? '-' : ''); };
+    var CAPS = [[0.5, 4.9], [5.9, 8.9], [9.2, 12.2], [12.7, 15.3], [15.5, 18.9], [19.1, 22.3]];
+    var subOf = function (k, tv) {
+      switch (k) {
+        case 0: return '모든 전원 차단 · 지표 평균 기온 ' + Math.round(15 - 104 * sm(0.6, 5.0, tv)) + '°C';
+        case 1: return '지름 약 2,400 km · 정지 궤도 진입';
+        case 2: return '지표 온도 ' + thou(Math.round(-89 + 1329 * sm(9.1, 11.6, tv))) + '°C · 빙하 융해';
+        case 3: return '외계 전력 주입 · 전력망 강제 재가동';
+        case 4: return '지구 전력망 가동률 ' + Math.round(100 * cl((tv - 13.17) / 5.3)) + '%';
+        default: return '강하 캡슐 ' + Math.round(260 * cl((tv - 17.0) / 3.7)) + '기 착륙 · 비행체 이탈';
+      }
+    };
+    // 영상 속 UFO의 화면 위치 (게임 NeoEnding.cpp의 표: 영상 장 번호, x, y, 원반 반지름)
+    var UFO = '380,569,263,188;390,528,285,176;400,489,303,167;410,453,318,160;420,421,330,156;430,395,339,154;440,375,347,154;450,362,354,155;460,353,361,156;470,347,366,159;480,343,368,161;490,340,370,163;500,336,371,165;510,334,371,166;520,332,371,167;530,330,371,167;540,328,371,168;550,327,371,168;560,325,370,169;570,324,370,169;580,323,370,170;590,322,370,170;600,320,370,170'
+      .split(';').map(function (r) { return r.split(',').map(Number); });
+    var ufoAt = function (f) {
+      if (f <= UFO[0][0]) return UFO[0];
+      for (var i = 0; i + 1 < UFO.length; i++) {
+        var a = UFO[i], b = UFO[i + 1];
+        if (f <= b[0]) { var u = (f - a[0]) / (b[0] - a[0]); return [f, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u, a[3] + (b[3] - a[3]) * u]; }
+      }
+      return UFO[UFO.length - 1];
+    };
+    var caps = ep.querySelectorAll('.ecap'), ufo = ep.querySelector('.eufo'), ufoTag = ufo.querySelector('span');
+    var card = ep.querySelector('.ecard'), bar = ep.querySelector('.ending__bar');
+    var tog = document.getElementById('ending-toggle'), seek = document.getElementById('ending-seek');
+    var mute = document.getElementById('ending-mute'), full = document.getElementById('ending-full');
+    var timeEl = ep.querySelector('.ending__time');
+    var endedAt = 0, raf = 0;
+    var mmss = function (s) { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); };
+    var icon = function (btn, id, label) { btn.querySelector('use').setAttribute('href', '#' + id); btn.setAttribute('aria-label', label); };
+    var draw = function () {
+      raf = 0;
+      var dur = ev.duration || 24;
+      var tv = ev.ended ? dur + (performance.now() - endedAt) / 1000 : ev.currentTime;
+      for (var i = 0; i < caps.length; i++) {
+        var c = CAPS[i], el = caps[i];
+        var a = sm(c[0], c[0] + 0.3, tv) * (1 - sm(c[1] - 0.3, c[1], tv));
+        el.style.opacity = a < 0.01 ? 0 : a;
+        if (a >= 0.01) {
+          el.style.setProperty('--slide', (14 * (1 - sm(c[0], c[0] + 0.45, tv))).toFixed(2));
+          el.style.setProperty('--lw', (360 * oc((tv - c[0]) / 0.6)).toFixed(1));
+          el.lastChild.textContent = subOf(i, tv);
+        }
+      }
+      var la = sm(6.4, 6.6, tv) * (1 - sm(9.0, 9.3, tv));
+      ufo.style.opacity = la < 0.01 ? 0 : la;
+      if (la >= 0.01) {
+        var p = ufoAt(1 + tv * 60), s = 1 + 0.9 * (1 - oc((tv - 6.4) / 0.55));
+        var hw = p[3] * 0.62 * s + 10, hh = p[3] * 1.12 * s + 10, hot = tv >= 8;
+        var blink = tv < 7 ? ((tv * 8) % 1 < 0.6 ? 1 : 0.35) : (hot ? 0.7 + 0.3 * Math.sin(tv * 30) : 1);
+        ufo.style.left = ((p[1] - hw) / 19.2) + '%'; ufo.style.top = ((p[2] - hh) / 10.8) + '%';
+        ufo.style.width = (2 * hw / 19.2) + '%'; ufo.style.height = (2 * hh / 10.8) + '%';
+        ufo.style.setProperty('--c', hot ? '#ff6a50' : '#ffc46a');
+        ufo.style.opacity = (0.92 * la * blink).toFixed(3);
+        ufoTag.textContent = hot ? 'UFO-01 · 에너지 급상승' : 'UFO-01 · 추적 중';
+      }
+      var al = sm(22.8, 24.2, tv);
+      card.style.setProperty('--al', al.toFixed(3));
+      seek.value = Math.round(1000 * cl(ev.currentTime / dur));
+      timeEl.textContent = mmss(ev.currentTime) + ' / ' + mmss(dur);
+      if (!ev.paused || (ev.ended && al < 1)) raf = requestAnimationFrame(draw);
+    };
+    var kick = function () { if (!raf) raf = requestAnimationFrame(draw); };
+    var sync = function () {
+      if (ev.ended) icon(tog, 'i-replay', '다시 보기');
+      else if (ev.paused) icon(tog, 'i-play', '재생');
+      else icon(tog, 'i-pause', '일시정지');
+    };
+    var play = function () { var r = ev.play(); if (r && r.catch) r.catch(function () { sync(); }); };
+    document.getElementById('ending-play').addEventListener('click', function () {
+      ep.classList.add('is-on'); bar.hidden = false; ev.preload = 'auto';
+      play(); tog.focus();
+    });
+    tog.addEventListener('click', function () { if (ev.paused || ev.ended) play(); else ev.pause(); });
+    ev.addEventListener('click', function () { if (ep.classList.contains('is-on')) tog.click(); });
+    ['play', 'pause', 'ended', 'seeked', 'loadedmetadata', 'timeupdate'].forEach(function (n) {
+      ev.addEventListener(n, function () { if (n === 'ended') endedAt = performance.now(); sync(); kick(); });
+    });
+    seek.addEventListener('input', function () { if (ev.duration) { ev.currentTime = seek.value / 1000 * ev.duration; kick(); } });
+    mute.addEventListener('click', function () {
+      ev.muted = !ev.muted; mute.setAttribute('aria-pressed', String(ev.muted));
+      icon(mute, ev.muted ? 'i-mute' : 'i-vol', ev.muted ? '소리 켜기' : '소리 끄기');
+    });
+    full.addEventListener('click', function () {
+      if (document.fullscreenElement) { document.exitFullscreen(); return; }
+      if (ep.requestFullscreen) ep.requestFullscreen();
+      else if (ev.webkitEnterFullscreen) ev.webkitEnterFullscreen();   // iPhone: 영상만 전체 화면 (자막 없이)
+    });
+    document.addEventListener('fullscreenchange', function () {
+      icon(full, 'i-full', document.fullscreenElement === ep ? '전체 화면 끝내기' : '전체 화면');
+    });
+  }
 
   // 화면 크게 보기
   var box = document.getElementById('lightbox');
