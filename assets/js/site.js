@@ -1,4 +1,4 @@
-// 네오 러다이트 소개 사이트: 상단 막대, 나타나기, 지구 비교, 결단 고르기, 작전 지도, 엔딩 영상, 화면 크게 보기
+// 네오 러다이트 소개 사이트: 상단 막대, 나타나기, 지구 비교, 결단 고르기, 작전 지도, 엔딩 영상, 페이지 넘기기, 화면 크게 보기
 (function () {
   'use strict';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -153,6 +153,76 @@
     document.addEventListener('fullscreenchange', function () {
       icon(full, 'i-full', document.fullscreenElement === ep ? '전체 화면 끝내기' : '전체 화면');
     });
+  }
+
+  // 페이지 넘기기: ← → 키와 오른쪽 아래 화살표 단추로 섹션(페이지) 머리를 하나씩 오간다.
+  // →는 다음 섹션 머리, ←는 지금 섹션 머리(이미 머리면 이전 섹션). 섹션 안에서 조금씩 내리는 건 ↑↓·PageUp·PageDown·휠 그대로.
+  var pages = Array.prototype.slice.call(document.querySelectorAll('main > section:not(.stats)'));
+  var pager = document.querySelector('.pager');
+  if (pages.length > 1) {
+    var pend = null, pendFrom = 0, pendUntil = 0, pTick = 0;
+    var headH = function () { return top.offsetHeight || 64; };
+    var maxY = function () { return Math.max(0, document.documentElement.scrollHeight - window.innerHeight); };
+    var tops = function () {
+      var h = headH(), y = window.scrollY;
+      return pages.map(function (s) { return Math.max(0, Math.round(s.getBoundingClientRect().top + y - h)); });
+    };
+    var go = function (dir) {
+      // 부드럽게 가는 중에 또 누르면 가던 곳을 기준으로 한 칸 더 간다
+      var sy = window.scrollY;
+      var going = pend !== null && performance.now() < pendUntil && Math.abs(sy - pend) > 1 &&
+        sy >= Math.min(pendFrom, pend) - 2 && sy <= Math.max(pendFrom, pend) + 2;
+      var y = going ? pend : sy;
+      var t = tops(), m = maxY(), target = null, i;
+      if (dir > 0) {
+        for (i = 0; i < t.length && target === null; i++) if (Math.min(t[i], m) > y + 2) target = t[i];
+        if (target === null) target = m;
+      } else {
+        for (i = t.length - 1; i >= 0 && target === null; i--) if (t[i] < y - 2) target = t[i];
+        if (target === null) target = 0;
+      }
+      target = Math.max(0, Math.min(m, target));
+      if (Math.abs(target - sy) < 1) return;
+      pend = target; pendFrom = sy; pendUntil = performance.now() + 2000;
+      window.scrollTo({ top: target, behavior: reduce ? 'auto' : 'smooth' });
+    };
+    // 휠·터치·스크롤 막대로 직접 움직이면 가던 곳은 잊는다 (화살표 단추를 빠르게 여러 번 누르는 건 이어서 간다)
+    var forget = function (e) {
+      var t = e && e.target;
+      if (t && t.closest && t.closest('.pager')) return;
+      pend = null;
+    };
+    ['wheel', 'touchstart', 'mousedown'].forEach(function (n) { window.addEventListener(n, forget, { passive: true }); });
+    document.addEventListener('keydown', function (e) {
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      var dir = e.key === 'ArrowRight' ? 1 : (e.key === 'ArrowLeft' ? -1 : 0);
+      if (!dir) { pend = null; return; }   // ↑↓ 같은 다른 키로 움직이면 가던 곳은 잊는다
+      var el = e.target;   // 글 입력, 지구 비교 막대, 영상 재생 위치 막대는 화살표를 그대로 쓴다
+      if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return;
+      if (document.querySelector('dialog[open]') || document.fullscreenElement) return;
+      e.preventDefault();
+      go(dir);
+    });
+    if (pager) {
+      var nEl = pager.querySelector('b'), btns = pager.querySelectorAll('button');
+      var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+      pager.querySelector('.pager__total').textContent = '/ ' + pad(pages.length);
+      var upd = function () {
+        pTick = 0;
+        var y = window.scrollY, m = maxY(), t = tops(), idx = 0;
+        for (var i = 0; i < t.length; i++) if (t[i] <= y + window.innerHeight * 0.35) idx = i;
+        if (y >= m - 2) idx = t.length - 1;
+        nEl.textContent = pad(idx + 1);
+        btns[0].setAttribute('aria-disabled', String(y <= 1));
+        btns[1].setAttribute('aria-disabled', String(y >= m - 2));
+      };
+      var queue = function () { if (!pTick) pTick = requestAnimationFrame(upd); };
+      btns[0].addEventListener('click', function () { go(-1); });
+      btns[1].addEventListener('click', function () { go(1); });
+      window.addEventListener('scroll', queue, { passive: true });
+      window.addEventListener('resize', queue);
+      upd();
+    }
   }
 
   // 화면 크게 보기

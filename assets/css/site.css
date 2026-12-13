@@ -383,6 +383,19 @@ ul, ol { margin: 0; padding: 0; }
 .ending__script li { display: grid; gap: 2px; color: var(--mute); font-size: var(--fs-15); }
 .ending__script li b { color: var(--ink); font-weight: 600; }
 
+/* 페이지 넘기기 단추 (오른쪽 아래). 키보드 ← → 로도 섹션 머리를 오간다.
+   본문(1200px) 옆에 단추가 들어갈 빈칸이 있는 넓은 화면에서만 보인다. 좁은 화면에서도 키보드로는 넘어간다. */
+.pager { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: 20px; z-index: 40; display: none; flex-direction: column; align-items: center; padding: 4px; background: rgb(5 11 20 / 0.85); border: 1px solid var(--line-2); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+@media (min-width: 1360px) { .js .pager { display: flex; } }
+.pager button { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; background: transparent; color: var(--ink); cursor: pointer; }
+.pager button svg { width: 20px; height: 20px; transform: rotate(90deg); }
+.pager button:hover { color: var(--cyan); background: rgb(99 210 230 / 0.08); }
+.pager button[aria-disabled="true"] { opacity: 0.3; cursor: default; }
+.pager button[aria-disabled="true"]:hover { color: var(--ink); background: transparent; }
+.pager__n { display: grid; justify-items: center; padding: 2px 0 4px; font: 500 var(--fs-13)/1.2 var(--num); color: var(--dim); }
+.pager__n b { font-size: var(--fs-15); font-weight: 600; color: var(--ink); }
+@media print { .pager { display: none !important; } }
+
 /* 자주 묻는 질문 */
 .faq { display: grid; gap: var(--s7); }
 @media (min-width: 960px) { .faq { grid-template-columns: 4fr 7fr; gap: var(--s8); } }
