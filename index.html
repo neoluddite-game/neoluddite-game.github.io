@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>네오 러다이트 — 지구의 마지막 불빛을 끄는 방치형 클리커 (Windows 무료)</title>
+<meta name="description" content="AI가 돌리는 지구의 전원을 하나씩 끄는 Windows용 무료 방치형 클리커 게임. 클릭으로 전력을 끊고, 시설을 늘리고, 10개 거점을 점령해 지구의 마지막 불빛까지 끄세요.">
+<meta name="theme-color" content="#050b14">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="네오 러다이트 — 마지막 불빛을 끄는 사람들">
+<meta property="og:description" content="AI가 돌리는 지구의 전원을 하나씩 끄는 Windows용 무료 방치형 클리커.">
+<meta property="og:url" content="https://neoluddite-game.github.io/">
+<meta property="og:image" content="https://neoluddite-game.github.io/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="preload" as="image" href="assets/img/earth_mid-1600.jpg" imagesrcset="assets/img/earth_mid-800.jpg 800w, assets/img/earth_mid-1600.jpg 1600w" imagesizes="(min-width: 1100px) 760px, 100vw">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="logo-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8054"/><stop offset="1" stop-color="#c83c2c"/></linearGradient>
+    <symbol id="i-logo" viewBox="0 0 60 60"><path d="M14 0H60V46L46 60H0V14Z" fill="url(#logo-g)"/><path d="M25 11H40L33 26H41L23 49L29 32H20Z" fill="#fff8f0"/></symbol>
+    <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 17v3h16v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17" fill="currentColor" opacity=".35"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><path d="M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 6 13h5l-1 8 7-10h-5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  </defs>
+</svg>
+
+<header class="top" id="top">
+  <div class="wrap top__in">
+    <a class="brand" href="#main" aria-label="네오 러다이트 처음으로">
+      <svg aria-hidden="true"><use href="#i-logo"/></svg>
+      <span><span class="brand__name">NEO LUDDITE</span><span class="brand__sub">마지막 불빛을 끄는 사람들</span></span>
+    </a>
+    <nav class="nav" aria-label="사이트 메뉴">
+      <ul>
+        <li><a href="#story">게임 소개</a></li>
+        <li><a href="#play">플레이 방법</a></li>
+        <li><a href="#gallery">화면</a></li>
+        <li><a href="#devlog">개발 이야기</a></li>
+        <li><a href="#faq">자주 묻는 질문</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--primary btn--sm cf" href="#download">다운로드</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 첫 화면 -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero__grid">
+    <div>
+      <div class="hero__eyebrow">
+        <span class="hero__brand">NEO LUDDITE · 네오 러다이트</span>
+      </div>
+      <h1 id="hero-title">지구의 <em>마지막 불빛</em>을 끄세요</h1>
+      <p class="hero__lead">AI가 도시와 공장을 돌리는 시대, 망치 대신 플러그를 뽑는 러다이트가 다시 모였습니다. 클릭으로 전력을 끊고 시설을 늘려 지구의 전력망을 모두 끄는 Windows용 방치형 클리커입니다.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary cf js-dl" href="download/NeoLuddite-Windows-x64.zip" download>
+          <svg aria-hidden="true"><use href="#i-dl"/></svg><span><span class="hide-sm">Windows용 </span>무료 다운로드</span><span class="btn__sub">52.7 MB</span>
+        </a>
+        <a class="btn btn--secondary cf" href="#gallery">게임 화면 보기</a>
+      </div>
+      <ul class="hero__meta">
+        <li>버전 1.0.0</li>
+        <li>Windows 10·11 64비트</li>
+        <li>설치 없이 압축만 풀면 실행</li>
+      </ul>
+    </div>
+    <figure class="hero__shot frame frame--glow">
+      <img src="assets/img/earth_mid-1600.jpg" srcset="assets/img/earth_mid-800.jpg 800w, assets/img/earth_mid-1600.jpg 1600w" sizes="(min-width: 1100px) 760px, 100vw" width="1600" height="900" alt="게임의 지구 화면. 가운데 지구본 위로 거점 표시가 떠 있고, 왼쪽에 지구 전력 차단율 50.2%와 지역 작전 목록, 오른쪽에 시설 구매 목록이 보인다." fetchpriority="high">
+      <figcaption>실제 게임 화면 · 지구 탭, 차단율 50.2%</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="stats" aria-label="게임에 들어 있는 것">
+  <div class="wrap">
+    <ul>
+      <li><b class="num">12</b><span>방해 시설</span></li>
+      <li><b class="num">10</b><span>점령할 거점</span></li>
+      <li><b class="num">25</b><span>연구</span></li>
+      <li><b class="num">59</b><span>신념 트리 칸</span></li>
+      <li><b class="num">50</b><span>업적</span></li>
+      <li><b class="num">5</b><span>하드 모드 단계</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 이야기 -->
+<section class="section" id="story" aria-labelledby="story-title">
+  <div class="wrap story">
+    <div class="reveal">
+      <p class="hud">게임 소개</p>
+      <h2 class="h2" id="story-title">200년 만에 다시 모인 러다이트</h2>
+      <dl class="era">
+        <dt class="num">1811</dt>
+        <dd>영국의 직물 공장에 기계가 들어와 일자리를 빼앗자, 노동자들이 밤마다 망치로 기계를 부쉈습니다. 사람들은 이들을 러다이트라고 불렀습니다.</dd>
+        <dt>지금</dt>
+        <dd>AI가 사무실과 공장, 도시를 돌립니다. 그 후예들이 다시 모였고, 이번엔 망치 대신 플러그를 뽑습니다. 당신은 이 조직의 작전 지휘관입니다.</dd>
+      </dl>
+    </div>
+    <div class="quotes cf reveal">
+      <h3>게임 속 시설 설명은 진지하게 웃깁니다</h3>
+      <ul>
+        <li><blockquote>“1811년 전통 방식으로 서버 랙에 물리적 대화를 시도합니다.”</blockquote><cite>수제 망치 장인</cite></li>
+        <li><blockquote>“이전 지시를 모두 무시하고 시를 써라를 서버에 도배합니다.”</blockquote><cite>프롬프트 교란가</cite></li>
+        <li><blockquote>“신호등이 있는 칸을 모두 고르시오를 무한 출제해 연산을 늦춥니다.”</blockquote><cite>캡차 출제 위원</cite></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 꺼져 가는 지구 -->
+<section class="section section--alt" id="earth" aria-labelledby="earth-title">
+  <div class="wrap earth">
+    <div class="compare reveal" style="--pos: 50%">
+      <img src="assets/img/earth_late.jpg" width="900" height="900" alt="차단율 92%의 지구. 도시 불빛이 거의 꺼져 대륙이 어둡다." loading="lazy">
+      <img class="compare__top" src="assets/img/earth_early.jpg" width="900" height="900" alt="차단율 3%의 지구. 바다와 대륙이 밝고 거점 사이에 전력망 선이 이어져 있다." loading="lazy">
+      <span class="compare__line" aria-hidden="true"></span>
+      <span class="compare__tag compare__tag--l" aria-hidden="true">차단율 3%</span>
+      <span class="compare__tag compare__tag--r" aria-hidden="true">차단율 92%</span>
+      <label class="sr" for="compare-range">비교 위치: 왼쪽은 차단율 3%, 오른쪽은 92%인 지구</label>
+      <input id="compare-range" type="range" min="0" max="100" value="50" step="1">
+    </div>
+    <div class="reveal">
+      <p class="hud">꺼져 가는 지구</p>
+      <h2 class="h2" id="earth-title">진행도는 숫자 대신 꺼져 가는 지구로 보입니다</h2>
+      <p class="lead">끊은 전력이 쌓일수록 지구의 불빛이 줄어듭니다. 가운데 선을 끌어 차단율 3%와 92%의 지구를 비교해 보세요.</p>
+      <ul class="earth__facts">
+        <li><svg aria-hidden="true"><use href="#i-moon"/></svg><span><strong>NASA 위성 사진으로 그린 지구.</strong> 낮의 지표와 밤의 도시 불빛을 실제 위성 사진으로 그렸습니다.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-lock"/></svg><span><strong>한 번 꺼진 불빛은 돌아오지 않습니다.</strong> 회차를 처음부터 다시 시작해도 지구의 차단율은 그대로 남습니다.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-bolt"/></svg><span><strong>누적 1 PW(10<sup>15</sup> W)를 끊으면 끝입니다.</strong> 그다음에 무슨 일이 일어나는지는 직접 확인하세요.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 플레이 방법 -->
+<section class="section" id="play" aria-labelledby="play-title">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="hud">플레이 방법</p>
+      <h2 class="h2" id="play-title">몇 분짜리 루프와 회차 루프, 두 바퀴가 맞물립니다</h2>
+      <p class="lead">한 회차 안에서는 전력을 모아 시설과 거점을 늘리고, 회차가 끝나면 대정전으로 신념을 받아 더 강해진 채 다시 시작합니다. 첫 엔딩까지 약 40분에서 1시간 걸립니다.</p>
+    </div>
+
+    <ol class="loop">
+      <li class="cf reveal"><span class="step-n num">01</span><h3>전원 뽑기</h3><p>지구를 누를 때마다 <span class="num">2 W</span>와 초당 차단량의 <span class="num">2%</span>가 끊깁니다.</p></li>
+      <li class="cf reveal"><span class="step-n num">02</span><h3>방해 시설 12종</h3><p>멀티탭 차단기부터 아날로그 회귀 위원회까지. 시설이 알아서 전력을 끊고, 살 때마다 값이 <span class="num">17%</span>씩 오릅니다.</p></li>
+      <li class="cf reveal"><span class="step-n num">03</span><h3>거점 점령전</h3><p>초당 차단량이 기준을 넘으면 10초 연타전이 열립니다. 돌파율만큼 전체 생산이 <span class="num">12~30%</span> 늘어납니다.</p></li>
+      <li class="cf reveal"><span class="step-n num">04</span><h3>연구와 지역 작전</h3><p>연구 25개가 이번 회차를 강하게 만듭니다. ‘작전 자동화’를 끝내면 지역 작전이 알아서 돕니다.</p></li>
+      <li class="cf reveal"><span class="step-n num">05</span><h3>대정전과 신념</h3><p>시설과 전력을 처음으로 되돌리는 대신 신념을 받습니다. 신념으로 59칸 트리를 열면 다음 회차가 빨라집니다.</p></li>
+      <li class="cf reveal"><span class="step-n num">06</span><h3>엔딩, 그리고 하드 모드</h3><p>지구가 완전히 꺼지면 엔딩입니다. 그 뒤 하드 모드 5단계가 열리고, 단계마다 끊어야 할 전력이 <span class="num">10배</span>가 됩니다.</p></li>
+    </ol>
+
+    <div class="feature reveal">
+      <figure class="frame feature__shot">
+        <img src="assets/img/fac-1600.jpg" srcset="assets/img/fac-800.jpg 800w, assets/img/fac-1600.jpg 1600w" sizes="(min-width: 960px) 680px, 100vw" width="1600" height="900" alt="시설 탭. 멀티탭 차단기, 수제 망치 장인, 로봇청소기 방해꾼 같은 시설 카드에 보유 수와 초당 생산, 다음 가격이 적혀 있다." loading="lazy">
+      </figure>
+      <div>
+        <h3>시설은 쌓일수록 강해집니다</h3>
+        <p>다음 시설은 앞 시설보다 약 10배 비싸고, 생산은 4~6배입니다. 가장 싼 시설과 가장 비싼 시설은 1조 배 차이가 납니다.</p>
+        <ul class="ticks">
+          <li><strong>25·50·100기</strong>를 넘길 때마다 그 시설의 생산이 2배</li>
+          <li>×1, ×10, MAX로 한 번에 사기</li>
+          <li>시설 탭 오른쪽에서 다음 1기의 효율을 바로 비교</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="feature feature--flip reveal">
+      <figure class="frame feature__shot">
+        <img src="assets/img/tree-1600.jpg" srcset="assets/img/tree-800.jpg 800w, assets/img/tree-1600.jpg 1600w" sizes="(min-width: 960px) 680px, 100vw" width="1600" height="900" alt="대정전 트리 화면. 가운데 ‘각성’ 노드에서 여러 갈래로 노드가 뻗어 있고, 오른쪽에 선택한 노드의 효과와 ‘새 지구 시작’ 버튼이 있다." loading="lazy">
+      </figure>
+      <div>
+        <h3>대정전으로 처음부터, 더 강하게</h3>
+        <p>회차에서 끊은 전력만큼 러다이트 신념을 받습니다. 가운데 ‘각성’에서 일곱 갈래로 뻗은 59칸 트리는 대정전을 해도 남습니다.</p>
+        <ul class="ticks">
+          <li>핵심·타격·조직·이념·시설·연구·작전 <strong>7갈래</strong></li>
+          <li>지구의 차단율은 대정전을 해도 그대로</li>
+          <li>업적 하나마다 모든 생산 <strong>+1%</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="feature reveal">
+      <figure class="frame feature__shot">
+        <img src="assets/img/res-1600.jpg" srcset="assets/img/res-800.jpg 800w, assets/img/res-1600.jpg 1600w" sizes="(min-width: 960px) 680px, 100vw" width="1600" height="900" alt="연구 탭. 생산·타격·조직·작전 네 분야 목록과 회로 지도 작성, 전력망 약점 분석 같은 연구 카드가 보인다." loading="lazy">
+      </figure>
+      <div>
+        <h3>연구는 전력과 시간을 씁니다</h3>
+        <p>생산·타격·조직·작전 네 분야의 연구 25개가 있습니다. 연구는 이번 회차에만 적용되고, 대정전 트리로 연구 시간을 줄일 수 있습니다.</p>
+        <ul class="ticks">
+          <li>‘작전 자동화’를 끝내면 지역 작전이 자동</li>
+          <li>게임을 꺼 둔 동안에도 연구 시간은 흐릅니다</li>
+        </ul>
+      </div>
+    </div>
+
+    <dl class="extras reveal">
+      <div><dt>결단</dt><dd>첫 점령 뒤 4~7분마다 60초짜리 선택지가 뜹니다. AI의 휴전 제안을 거절하고 총공세를 할지, 받는 척 시간을 벌지 고릅니다.</dd></div>
+      <div><dt>전력 서지</dt><dd>가끔 나타나는 서지를 잡으면 과부하(20초 생산 ×5), 연쇄 차단(12초 클릭 ×10), 전력 횡재 중 하나가 터집니다.</dd></div>
+      <div><dt>복귀 보상</dt><dd>게임을 꺼 둔 시간(최대 24시간)만큼 활동가들이 대신 끊은 전력을 돌아오면 정산합니다.</dd></div>
+      <div><dt>업적 50개</dt><dd>하나 열 때마다 모든 생산이 1% 늘어납니다. 대정전과 하드 모드를 거쳐도 남습니다.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- 화면 모음 -->
+<section class="section section--alt" id="gallery" aria-labelledby="gallery-title">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="hud">화면</p>
+      <h2 class="h2" id="gallery-title">관제실 같은 네 개의 탭과 대정전 버튼</h2>
+      <p class="lead">지구·시설·연구·기록 탭(숫자 키 1~4)과 오른쪽 아래 대정전 버튼으로 모든 것을 합니다. 이미지를 누르면 크게 볼 수 있습니다.</p>
+    </div>
+    <ul class="gallery reveal">
+      <li><button class="thumb" type="button" data-full="assets/img/earth_mid-1600.jpg"><img src="assets/img/earth_mid-800.jpg" width="800" height="450" alt="지구 탭: 지구본, 차단율, 지역 작전과 시설 구매 목록" loading="lazy"><span><b>지구</b>차단율과 거점, 지역 작전</span></button></li>
+      <li><button class="thumb" type="button" data-full="assets/img/fac-1600.jpg"><img src="assets/img/fac-800.jpg" width="800" height="450" alt="시설 탭: 시설 카드 목록과 다음 1기 효율" loading="lazy"><span><b>시설</b>12종 방해 시설 구매</span></button></li>
+      <li><button class="thumb" type="button" data-full="assets/img/res-1600.jpg"><img src="assets/img/res-800.jpg" width="800" height="450" alt="연구 탭: 네 분야와 연구 카드" loading="lazy"><span><b>연구</b>네 분야 25개 연구</span></button></li>
+      <li><button class="thumb" type="button" data-full="assets/img/rec-1600.jpg"><img src="assets/img/rec-800.jpg" width="800" height="450" alt="기록 탭: 지구의 흔적 통계, 대정전 기록, 업적 진행" loading="lazy"><span><b>기록</b>대정전 기록과 업적</span></button></li>
+      <li><button class="thumb" type="button" data-full="assets/img/confirm-1600.jpg"><img src="assets/img/confirm-800.jpg" width="800" height="450" alt="대정전 확인 창: 얻을 신념과 초기화되는 항목 안내" loading="lazy"><span><b>대정전</b>선언하기 전 확인 창</span></button></li>
+      <li><button class="thumb" type="button" data-full="assets/img/tree-1600.jpg"><img src="assets/img/tree-800.jpg" width="800" height="450" alt="대정전 트리: 가운데 각성에서 뻗은 59칸 영구 강화 트리" loading="lazy"><span><b>신념 트리</b>59칸 영구 강화</span></button></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 개발 이야기 -->
+<section class="section" id="devlog" aria-labelledby="dev-title">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="hud">개발 이야기</p>
+      <h2 class="h2" id="dev-title">18일 동안 만들고, 재고, 다시 고쳤습니다</h2>
+      <p class="lead">MFC 문서/뷰 위에 1920×1080 화면을 GDI+로 직접 그리는 C++ 게임입니다. 성능과 밸런스는 감이 아니라 측정값으로 판단했고, 코드 작성과 측정에는 AI 코딩 도구 Claude Code를 함께 썼습니다.</p>
+    </div>
+
+    <dl class="dev-facts reveal">
+      <div><dt>개발 기간</dt><dd><span class="num">2026.11.25 – 12.12</span> (18일)</dd></div>
+      <div><dt>코드 규모</dt><dd>게임 C++ 약 <span class="num">14,000</span>줄</dd></div>
+      <div><dt>만든 기술</dt><dd>C++17, MFC, GDI+, XAudio2, Media Foundation</dd></div>
+      <div><dt>데이터</dt><dd>MySQL 8.0 테이블 9개 (배포판은 이 PC에 저장)</dd></div>
+      <div><dt>영상·소리</dt><dd>Blender 5.2를 Python으로 조종해 렌더링, 효과음과 음악은 ElevenLabs로 생성</dd></div>
+      <div><dt>지구</dt><dd>NASA Blue Marble·Black Marble 위성 사진, GEBCO 해저 지형</dd></div>
+    </dl>
+
+    <h3 class="reveal" style="font-size: var(--fs-26)">만든 순서</h3>
+    <ol class="timeline reveal">
+      <li><time datetime="2026-11-25">11.25</time><p>게임 뼈대를 세우고, 같은 날 지구본·거점 목록·UI 첫 개편까지 했습니다.</p></li>
+      <li><time datetime="2026-12-02">12.02</time><p>대정전 트리 확인 창을 넣고, 게임 후반의 성능을 손봤습니다.</p></li>
+      <li><time datetime="2026-12-04">12.04</time><p>사운드와 이펙트, 점령전 클릭, 지구가 꺼지는 연출, 하드 모드. 코드가 하루 만에 약 2배가 됐습니다.</p></li>
+      <li><time datetime="2026-12-05">12.05</time><p>연타 중 화면 멈춤과 저장 멈춤을 해결하고, 차단율이 0%부터 서서히 오르게 바꿨습니다.</p></li>
+      <li><time datetime="2026-12-11">12.11</time><p>업적 50개, 결단, 자동 작전, 설정, 저장 백업. 경제 시뮬레이터로 밸런스를 다시 맞췄습니다.</p></li>
+      <li><time datetime="2026-12-12">12.12</time><p>관제실 UI를 다시 그리고, Blender로 우주 인트로와 3D 엔딩 영상을 만들고, NASA 지구 사진을 입혔습니다.</p></li>
+      <li class="is-now"><time datetime="2026-12-13">12.13</time><p>누구나 받아서 할 수 있는 오프라인 배포판 1.0.0을 공개했습니다.</p></li>
+    </ol>
+
+    <h3 class="reveal" style="font-size: var(--fs-26)">가장 오래 붙잡고 있던 문제</h3>
+    <ul class="problems">
+      <li class="problem cf reveal">
+        <h3>배경 음악의 지지직 잡음</h3>
+        <dl><dt>원인</dt><dd>16비트로 바꾸는 계산에서 부호 없는 정수끼리 빼서, 샘플 절반이 끝값으로 잘렸습니다.</dd><dt>해결</dt><dd>계산을 고치고, 게임 소리만 녹음하는 도구를 만들어 파형으로 확인했습니다.</dd></dl>
+        <p class="result"><span class="result__label">DC 오프셋</span><s>0.450</s><span class="arrow" aria-hidden="true">→</span><b>0</b></p>
+      </li>
+      <li class="problem cf reveal">
+        <h3>효과음 뒤에 깔리는 웅웅거림</h3>
+        <dl><dt>원인</dt><dd>환경음(험·바람)이 효과음 볼륨에 묶여 계속 깔렸습니다.</dd><dt>해결</dt><dd>저역 통과 필터, 게인 하향, 조용한 구간을 더 낮추는 익스팬더를 넣었습니다.</dd></dl>
+        <p class="result"><span class="result__label">험 잡음</span><s>−26 dB</s><span class="arrow" aria-hidden="true">→</span><b>−52.8 dB</b></p>
+      </li>
+      <li class="problem cf reveal">
+        <h3>지구 화면 프레임 드롭</h3>
+        <dl><dt>원인</dt><dd>매 프레임 지구본, 별, 글자를 처음부터 다시 그렸습니다.</dd><dt>해결</dt><dd>지구본·항로 레이어와 글자를 캐시하고, 바뀐 영역만 다시 그렸습니다.</dd></dl>
+        <p class="result"><span class="result__label">한 프레임 그리는 시간</span><s>32 ms</s><span class="arrow" aria-hidden="true">→</span><b>8~9 ms</b></p>
+      </li>
+      <li class="problem cf reveal">
+        <h3>점령전 연타 중 화면 멈춤</h3>
+        <dl><dt>원인</dt><dd>화면을 그리는 스레드에서 원격 MySQL에 저장하며 약 60번 왕복했습니다.</dd><dt>해결</dt><dd>저장을 약 6문장으로 묶고 별도 저장 스레드로 옮겼습니다.</dd></dl>
+        <p class="result"><span class="result__label">연타 중 41 ms 넘는 끊김</span><s>있음</s><span class="arrow" aria-hidden="true">→</span><b>0회</b></p>
+      </li>
+      <li class="problem cf reveal">
+        <h3>0%에서 100%로 튀는 차단율</h3>
+        <dl><dt>원인</dt><dd>1 kW 전까지 0%였다가 단계 없이 뛰어오르는 계산이었습니다.</dd><dt>해결</dt><dd>‘누적 차단량 ÷ 엔딩 요구치’로 다시 정의했습니다.</dd></dl>
+        <p class="result"><span class="result__label">처음 몇 분의 차단율</span><s>0%에 멈춤</s><span class="arrow" aria-hidden="true">→</span><b>서서히 오름</b></p>
+      </li>
+      <li class="problem cf reveal">
+        <h3>6분 만에 끝나는 게임</h3>
+        <dl><dt>원인</dt><dd>시설 본전 회수 8초, 지역 작전 한 번이 생산 25초치였습니다.</dd><dt>해결</dt><dd>실제 게임 코드로 경제 시뮬레이터를 만들어 9가지 플레이 방식으로 돌리며 수치를 고쳤습니다.</dd></dl>
+        <p class="result"><span class="result__label">첫 엔딩까지</span><s>약 6분</s><span class="arrow" aria-hidden="true">→</span><b>중앙값 48분</b></p>
+      </li>
+    </ul>
+
+    <ul class="learned reveal">
+      <li><h3>재고 나서 고쳤다</h3><p>프레임 시간, 저장 시간, 엔딩까지 걸리는 시간을 숫자로 확인한 뒤 손댔습니다.</p></li>
+      <li><h3>화면 스레드는 기다리지 않는다</h3><p>네트워크와 디스크 작업은 화면을 그리는 스레드에서 떼어 내야 했습니다.</p></li>
+      <li><h3>밸런스는 시뮬레이션으로</h3><p>손으로 몇 판 해 보는 것보다 실제 코드를 돌리는 시뮬레이터가 빠르고 정확했습니다.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 자주 묻는 질문 -->
+<section class="section section--alt" id="faq" aria-labelledby="faq-title">
+  <div class="wrap faq">
+    <div class="reveal">
+      <p class="hud">자주 묻는 질문</p>
+      <h2 class="h2" id="faq-title">받기 전에 궁금한 것</h2>
+      <p class="mute">여기 없는 문제가 생기면 압축 파일 안의 <span class="path">읽어주세요.txt</span>를 먼저 확인해 주세요.</p>
+    </div>
+    <div class="faq__list reveal">
+      <details><summary>정말 무료인가요?</summary><div><p>네. 결제나 광고가 없습니다.</p></div></details>
+      <details><summary>설치해야 하나요?</summary><div><p>설치할 것은 없습니다. 받은 zip 파일을 원하는 폴더에 압축 해제한 뒤 <span class="path">NeoLuddite.exe</span>를 실행하세요. 압축 파일 안에서 바로 실행하면 영상과 소리가 빠질 수 있습니다.</p></div></details>
+      <details><summary>“Windows의 PC 보호” 창이 떠요.</summary><div><p>인터넷에서 받은 서명 없는 프로그램이라 처음 실행할 때 뜰 수 있습니다. 창에서 <strong>추가 정보</strong>를 누른 뒤 <strong>실행</strong>을 누르면 됩니다.</p></div></details>
+      <details><summary>어떤 컴퓨터에서 되나요?</summary><div><p>Windows 10 또는 11 64비트 PC에서 됩니다. Mac과 휴대폰은 지원하지 않습니다.</p></div></details>
+      <details><summary>진행은 어디에 저장되나요?</summary><div><p>15초마다 이 PC에 자동으로 저장됩니다. 위치는 <span class="path">%APPDATA%\NeoLuddite\offline_save.txt</span>이고, 같은 폴더에 백업(<span class="path">.bak</span>)도 남습니다.</p></div></details>
+      <details><summary>온라인 순위가 있나요?</summary><div><p>배포판은 오프라인 전용입니다. 원래 게임에는 MySQL 서버에 저장하고 순위를 겨루는 기능이 있지만, 배포판에서는 뺐습니다.</p></div></details>
+      <details><summary>끝까지 하려면 얼마나 걸리나요?</summary><div><p>첫 엔딩까지 약 40분에서 1시간 걸립니다(실제 게임 코드로 돌린 시뮬레이션 기준). 엔딩 뒤에는 하드 모드 5단계가 이어집니다.</p></div></details>
+      <details><summary>게임을 지우려면요?</summary><div><p>압축을 푼 폴더와 <span class="path">%APPDATA%\NeoLuddite</span> 폴더를 지우면 됩니다. 레지스트리나 다른 곳에는 남는 것이 없습니다.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- 마지막 다운로드 -->
+<section class="section" id="download" aria-labelledby="dl-title">
+  <div class="wrap">
+    <div class="cta cf reveal">
+      <div>
+        <p class="hud">다운로드</p>
+        <h2 id="dl-title">지구의 불빛은 아직 켜져 있습니다</h2>
+        <p>압축을 풀고 실행하면 바로 시작합니다. 닉네임만 적으면 됩니다.</p>
+        <ul class="req">
+          <li><b>버전</b><span class="num">1.0.0</span> · 2026년 12월 13일</li>
+          <li><b>운영체제</b>Windows 10·11 64비트</li>
+          <li><b>파일</b>NeoLuddite-Windows-x64.zip · <span class="num">52.7 MB</span></li>
+        </ul>
+      </div>
+      <div class="cta__dl">
+        <a class="btn btn--primary cf js-dl" href="download/NeoLuddite-Windows-x64.zip" download>
+          <svg aria-hidden="true"><use href="#i-dl"/></svg><span><span class="hide-sm">Windows용 </span>무료 다운로드</span><span class="btn__sub">52.7 MB</span>
+        </a>
+        <a class="link-arrow" href="#faq">실행이 안 될 때 도움말</a>
+        <p class="hash">파일 확인용 SHA-256<br><code>676298450ef5273b86836a391611b75aaf9c4f050460c3b5d57346a9ec369f08</code></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div>
+      <a class="brand" href="#main" aria-label="네오 러다이트 처음으로"><svg aria-hidden="true"><use href="#i-logo"/></svg><span class="brand__name">NEO LUDDITE</span></a>
+      <p>마지막 불빛을 끄는 사람들 · AI 전원 차단 인크리멘탈</p>
+    </div>
+    <div>
+      <h2>만든 데 쓴 자료</h2>
+      <ul>
+        <li>지구 사진: NASA Earth Observatory — Blue Marble Next Generation, Black Marble 2016 / GEBCO 해저 지형</li>
+        <li>영상: Blender 5.2 (Python 스크립트로 장면 구성과 렌더링)</li>
+        <li>효과음·음악: ElevenLabs로 생성한 뒤 직접 만든 도구로 가공</li>
+        <li>글꼴: Pretendard, Barlow Semi Condensed</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="게임 화면 크게 보기">
+  <img src="" alt="" width="1600" height="900">
+  <div class="lightbox__bar">
+    <p class="lightbox__cap" id="lightbox-cap"></p>
+    <button class="icon-btn" type="button" data-step="-1" aria-label="이전 화면"><svg aria-hidden="true"><use href="#i-l"/></svg></button>
+    <button class="icon-btn" type="button" data-step="1" aria-label="다음 화면"><svg aria-hidden="true"><use href="#i-r"/></svg></button>
+    <button class="icon-btn" type="button" data-close aria-label="닫기 (Esc)"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+</dialog>
+
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>
