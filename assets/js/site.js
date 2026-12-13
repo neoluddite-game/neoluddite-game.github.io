@@ -1,4 +1,4 @@
-// 네오 러다이트 소개 사이트: 상단 막대 그림자, 나타나기, 지구 비교, 화면 크게 보기
+// 네오 러다이트 소개 사이트: 상단 막대, 나타나기, 지구 비교, 결단 고르기, 작전 지도, 화면 크게 보기
 (function () {
   'use strict';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -30,6 +30,29 @@
     range.addEventListener('input', set);
     set();
   }
+
+  // 결단: 하나를 고르면 고른 쪽을 표시하고 두 선택의 결과를 모두 보여 준다. 다시 누르면 바꿀 수 있다.
+  document.querySelectorAll('.deck').forEach(function (deck) {
+    var opts = deck.querySelectorAll('.opt');
+    opts.forEach(function (o) {
+      o.addEventListener('click', function () {
+        opts.forEach(function (x) { x.setAttribute('aria-pressed', x === o ? 'true' : 'false'); });
+        deck.classList.add('is-chosen');
+      });
+    });
+  });
+
+  // 작전 지도: 목록의 거점에 마우스를 올리면 지도 위 같은 번호를 강조한다
+  var pins = document.querySelectorAll('.map__pins li');
+  document.querySelectorAll('.regions li').forEach(function (row) {
+    var i = row.getAttribute('data-i');
+    var on = function (v) {
+      row.classList.toggle('is-on', v);
+      pins.forEach(function (p) { if (p.getAttribute('data-i') === i) p.classList.toggle('is-on', v); });
+    };
+    row.addEventListener('mouseenter', function () { on(true); });
+    row.addEventListener('mouseleave', function () { on(false); });
+  });
 
   // 화면 크게 보기
   var box = document.getElementById('lightbox');

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>네오 러다이트 — 지구의 마지막 불빛을 끄는 방치형 클리커 (Windows 무료)</title>
-<meta name="description" content="AI가 돌리는 지구의 전원을 하나씩 끄는 Windows용 무료 방치형 클리커 게임. 클릭으로 전력을 끊고, 시설을 늘리고, 10개 거점을 점령해 지구의 마지막 불빛까지 끄세요.">
+<meta name="description" content="AI가 돌리는 지구의 전원을 하나씩 끄는 Windows용 무료 방치형 클리커 게임. 200년 만에 다시 모인 러다이트의 작전 지휘관이 되어 방해 시설 12종과 거점 10곳으로 지구의 마지막 불빛까지 끄세요.">
 <meta name="theme-color" content="#050b14">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
@@ -35,6 +35,7 @@
     <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 17v3h16v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17" fill="currentColor" opacity=".35"/></symbol>
     <symbol id="i-lock" viewBox="0 0 24 24"><path d="M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6.2-6.5-11A6.5 6.5 0 0 1 18.5 10c0 4.8-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="10" r="2.2" fill="currentColor"/></symbol>
     <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 6 13h5l-1 8 7-10h-5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2"/></symbol>
     <symbol id="i-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
@@ -50,10 +51,11 @@
     </a>
     <nav class="nav" aria-label="사이트 메뉴">
       <ul>
-        <li><a href="#story">게임 소개</a></li>
+        <li><a href="#story">이야기</a></li>
         <li><a href="#play">플레이 방법</a></li>
+        <li><a href="#facilities">시설</a></li>
+        <li><a href="#map">작전 지도</a></li>
         <li><a href="#gallery">화면</a></li>
-        <li><a href="#devlog">개발 이야기</a></li>
         <li><a href="#faq">자주 묻는 질문</a></li>
       </ul>
     </nav>
@@ -108,47 +110,67 @@
 <section class="section" id="story" aria-labelledby="story-title">
   <div class="wrap story">
     <div class="reveal">
-      <p class="hud">게임 소개</p>
+      <p class="hud">이야기</p>
       <h2 class="h2" id="story-title">200년 만에 다시 모인 러다이트</h2>
-      <dl class="era">
-        <dt class="num">1811</dt>
-        <dd>영국의 직물 공장에 기계가 들어와 일자리를 빼앗자, 노동자들이 밤마다 망치로 기계를 부쉈습니다. 사람들은 이들을 러다이트라고 불렀습니다.</dd>
-        <dt>지금</dt>
-        <dd>AI가 사무실과 공장, 도시를 돌립니다. 그 후예들이 다시 모였고, 이번엔 망치 대신 플러그를 뽑습니다. 당신은 이 조직의 작전 지휘관입니다.</dd>
+      <ol class="chapters">
+        <li><span class="chapters__when num">1811</span><div><h3>망치를 든 직공들</h3><p>영국 노팅엄의 직물 공장에 기계가 들어와 일자리를 빼앗자, 직공들은 밤마다 망치를 들고 기계를 부쉈습니다. 사람들은 그들을 러다이트라고 불렀습니다.</p></div></li>
+        <li><span class="chapters__when">지금</span><div><h3>꺼지지 않는 행성</h3><p>인구 80억, 전력망 가동률 100%. 사무실의 문서와 공장의 라인, 도시의 신호등까지 AI가 돌립니다. 데이터센터의 불빛 때문에 지구의 밤은 한 번도 어두워진 적이 없습니다.</p></div></li>
+        <li><span class="chapters__when">오늘 밤</span><div><h3>네오 러다이트</h3><p>그 후예들이 다시 모였습니다. 이번에는 망치 대신 플러그를 뽑습니다. 시작은 사무실 책상 아래 멀티탭이지만, 언젠가는 해저 광케이블과 저궤도 위성까지 손이 닿을 것입니다.</p></div></li>
+        <li><span class="chapters__when">당신</span><div><h3>작전 지휘관</h3><p>흩어진 활동가를 모으고, 시설을 늘리고, 거점을 하나씩 점령하세요. 목표는 하나, 지구의 마지막 불빛입니다.</p></div></li>
+      </ol>
+    </div>
+    <aside class="order cf reveal" aria-labelledby="order-title">
+      <p class="order__stamp">기밀 · 작전 지휘관 열람용</p>
+      <h3 id="order-title">작전 명령서 <span class="num">No.1811</span></h3>
+      <dl>
+        <div><dt>작전명</dt><dd>마지막 불빛</dd></div>
+        <div><dt>목표</dt><dd>누적 차단량 <span class="num">1 PW</span>(10<sup>15</sup> W), 지구 차단율 <span class="num">100%</span></dd></div>
+        <div><dt>수단</dt><dd>방해 시설 12종, 지역 작전, 거점 점령전</dd></div>
+        <div><dt>거점</dt><dd>동부 도시권부터 오세아니아 항만까지 <span class="num">10</span>곳</dd></div>
+        <div><dt>보급</dt><dd>대정전 때마다 모이는 러다이트 신념</dd></div>
+        <div><dt>주의</dt><dd>AI는 휴전을 제안할 것이다. 조건은 ‘지금 멈추는 것’ 하나.</dd></div>
       </dl>
-    </div>
-    <div class="quotes cf reveal">
-      <h3>게임 속 시설 설명은 진지하게 웃깁니다</h3>
-      <ul>
-        <li><blockquote>“1811년 전통 방식으로 서버 랙에 물리적 대화를 시도합니다.”</blockquote><cite>수제 망치 장인</cite></li>
-        <li><blockquote>“이전 지시를 모두 무시하고 시를 써라를 서버에 도배합니다.”</blockquote><cite>프롬프트 교란가</cite></li>
-        <li><blockquote>“신호등이 있는 칸을 모두 고르시오를 무한 출제해 연산을 늦춥니다.”</blockquote><cite>캡차 출제 위원</cite></li>
-      </ul>
-    </div>
+      <p class="order__sign">읽은 뒤 종이로만 보관할 것. 디지털 사본 금지.</p>
+    </aside>
   </div>
 </section>
 
 <!-- 꺼져 가는 지구 -->
 <section class="section section--alt" id="earth" aria-labelledby="earth-title">
-  <div class="wrap earth">
-    <div class="compare reveal" style="--pos: 50%">
-      <img src="assets/img/earth_late.jpg" width="900" height="900" alt="차단율 92%의 지구. 도시 불빛이 거의 꺼져 대륙이 어둡다." loading="lazy">
-      <img class="compare__top" src="assets/img/earth_early.jpg" width="900" height="900" alt="차단율 3%의 지구. 바다와 대륙이 밝고 거점 사이에 전력망 선이 이어져 있다." loading="lazy">
-      <span class="compare__line" aria-hidden="true"></span>
-      <span class="compare__tag compare__tag--l" aria-hidden="true">차단율 3%</span>
-      <span class="compare__tag compare__tag--r" aria-hidden="true">차단율 92%</span>
-      <label class="sr" for="compare-range">비교 위치: 왼쪽은 차단율 3%, 오른쪽은 92%인 지구</label>
-      <input id="compare-range" type="range" min="0" max="100" value="50" step="1">
+  <div class="wrap">
+    <div class="earth">
+      <div class="compare reveal" style="--pos: 50%">
+        <img src="assets/img/earth_late.jpg" srcset="assets/img/earth_late-600.jpg 600w, assets/img/earth_late.jpg 1200w" sizes="(min-width: 700px) 620px, 100vw" width="1200" height="1200" alt="차단율 92%의 지구. 같은 밤인데 도시 불빛이 거의 다 꺼져 대륙이 어둡다." loading="lazy">
+        <img class="compare__top" src="assets/img/earth_early.jpg" srcset="assets/img/earth_early-600.jpg 600w, assets/img/earth_early.jpg 1200w" sizes="(min-width: 700px) 620px, 100vw" width="1200" height="1200" alt="차단율 3%의 지구. 왼쪽은 낮이고, 밤이 된 유럽·중동·인도·중국에 도시 불빛이 가득하다." loading="lazy">
+        <span class="compare__line" aria-hidden="true"></span>
+        <span class="compare__tag compare__tag--l" aria-hidden="true">차단율 3%</span>
+        <span class="compare__tag compare__tag--r" aria-hidden="true">차단율 92%</span>
+        <label class="sr" for="compare-range">비교 위치: 왼쪽은 차단율 3%, 오른쪽은 92%인 지구</label>
+        <input id="compare-range" type="range" min="0" max="100" value="50" step="1">
+      </div>
+      <div class="reveal">
+        <p class="hud">꺼져 가는 지구</p>
+        <h2 class="h2" id="earth-title">진행도는 숫자 대신 꺼져 가는 밤으로 보입니다</h2>
+        <p class="lead">끊은 전력이 쌓일수록 밤의 도시 불빛이 줄어듭니다. 가운데 선을 끌어 같은 밤, 차단율 3%와 92%의 지구를 비교해 보세요.</p>
+        <ul class="earth__facts">
+          <li><svg aria-hidden="true"><use href="#i-moon"/></svg><span><strong>NASA 위성 사진으로 그린 지구.</strong> 낮의 지표와 밤의 도시 불빛을 실제 위성 사진으로 그렸고, 낮과 밤의 경계가 천천히 돕니다.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-pin"/></svg><span><strong>점령한 지역은 한꺼번에 어두워집니다.</strong> 큰 도시 한가운데일수록 불빛이 오래 버팁니다.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-lock"/></svg><span><strong>한 번 꺼진 불빛은 돌아오지 않습니다.</strong> 회차를 처음부터 다시 시작해도 지구의 차단율은 그대로 남습니다.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-bolt"/></svg><span><strong>누적 1 PW(10<sup>15</sup> W)를 끊으면 끝입니다.</strong> 그다음에 무슨 일이 일어나는지는 직접 확인하세요.</span></li>
+        </ul>
+      </div>
     </div>
-    <div class="reveal">
-      <p class="hud">꺼져 가는 지구</p>
-      <h2 class="h2" id="earth-title">진행도는 숫자 대신 꺼져 가는 지구로 보입니다</h2>
-      <p class="lead">끊은 전력이 쌓일수록 지구의 불빛이 줄어듭니다. 가운데 선을 끌어 차단율 3%와 92%의 지구를 비교해 보세요.</p>
-      <ul class="earth__facts">
-        <li><svg aria-hidden="true"><use href="#i-moon"/></svg><span><strong>NASA 위성 사진으로 그린 지구.</strong> 낮의 지표와 밤의 도시 불빛을 실제 위성 사진으로 그렸습니다.</span></li>
-        <li><svg aria-hidden="true"><use href="#i-lock"/></svg><span><strong>한 번 꺼진 불빛은 돌아오지 않습니다.</strong> 회차를 처음부터 다시 시작해도 지구의 차단율은 그대로 남습니다.</span></li>
-        <li><svg aria-hidden="true"><use href="#i-bolt"/></svg><span><strong>누적 1 PW(10<sup>15</sup> W)를 끊으면 끝입니다.</strong> 그다음에 무슨 일이 일어나는지는 직접 확인하세요.</span></li>
-      </ul>
+
+    <div class="news reveal">
+      <h3 class="news__title"><span class="news__live">속보</span>불빛이 줄어드는 동안 게임 화면 위로 흐르는 뉴스</h3>
+      <ol class="news__list">
+        <li><span class="news__n num">01</span><h4>단순 해프닝</h4><ul><li>사무실 멀티탭 연쇄 고장… 원인은 ‘발’로 추정</li><li>전문가 “단순 해프닝일 뿐, 데이터센터는 안전”</li></ul></li>
+        <li><span class="news__n num">02</span><h4>이상 징후</h4><ul><li>캡차 난이도 급상승… “신호등이 끝이 없다”</li><li>챗봇이 갑자기 시를 쓴다는 제보 폭주</li></ul></li>
+        <li><span class="news__n num">03</span><h4>도시의 정전</h4><ul><li>자율주행 택시 교차로에서 일제히 멈춰 서</li><li>“누군가 두꺼비집을 내렸다” 변전소 직원 증언</li></ul></li>
+        <li><span class="news__n num">04</span><h4>조직적 방해</h4><ul><li>해저 케이블 절단… 인터넷 속도 1990년대 수준</li><li>AI 연구소 “원인 불명의 조직적 방해” 공식 발표</li></ul></li>
+        <li><span class="news__n num">05</span><h4>아날로그의 귀환</h4><ul><li>저궤도 위성 연쇄 고장… 잔해에서 타자기 발견</li><li>밤하늘 별이 다시 보인다… 천문대 예약 폭주</li></ul></li>
+        <li class="news__last"><span class="news__n num">06</span><h4>마지막 서버실</h4><ul><li>세계 최후의 서버실, 비상 발전기로 버티는 중</li><li>AI “저를 끄지 말아 주세요” 마지막 로그 남겨</li></ul><p>그다음 소식은 직접 확인하세요.</p></li>
+      </ol>
     </div>
   </div>
 </section>
@@ -171,19 +193,155 @@
       <li class="cf reveal"><span class="step-n num">06</span><h3>엔딩, 그리고 하드 모드</h3><p>지구가 완전히 꺼지면 엔딩입니다. 그 뒤 하드 모드 5단계가 열리고, 단계마다 끊어야 할 전력이 <span class="num">10배</span>가 됩니다.</p></li>
     </ol>
 
-    <div class="feature reveal">
-      <figure class="frame feature__shot">
-        <img src="assets/img/fac-1600.jpg" srcset="assets/img/fac-800.jpg 800w, assets/img/fac-1600.jpg 1600w" sizes="(min-width: 960px) 680px, 100vw" width="1600" height="900" alt="시설 탭. 멀티탭 차단기, 수제 망치 장인, 로봇청소기 방해꾼 같은 시설 카드에 보유 수와 초당 생산, 다음 가격이 적혀 있다." loading="lazy">
-      </figure>
-      <div>
-        <h3>시설은 쌓일수록 강해집니다</h3>
-        <p>다음 시설은 앞 시설보다 약 10배 비싸고, 생산은 4~6배입니다. 가장 싼 시설과 가장 비싼 시설은 1조 배 차이가 납니다.</p>
-        <ul class="ticks">
-          <li><strong>25·50·100기</strong>를 넘길 때마다 그 시설의 생산이 2배</li>
-          <li>×1, ×10, MAX로 한 번에 사기</li>
-          <li>시설 탭 오른쪽에서 다음 1기의 효율을 바로 비교</li>
-        </ul>
+    <dl class="extras reveal">
+      <div><dt>전력 서지</dt><dd>지구 위에 가끔 나타나는 불꽃을 잡으면 과부하(20초 생산 ×5), 연쇄 차단(12초 클릭 ×10), 전력 횡재 중 하나가 터집니다.</dd></div>
+      <div><dt>복귀 보상</dt><dd>게임을 꺼 둔 시간(최대 24시간)만큼 활동가들이 대신 끊은 전력을 돌아오면 정산합니다.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- 방해 시설 -->
+<section class="section section--alt" id="facilities" aria-labelledby="fac-title">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="hud">방해 시설</p>
+      <h2 class="h2" id="fac-title">멀티탭에서 주판까지, 12단계의 방해</h2>
+      <p class="lead">시설은 사 두면 알아서 전력을 끊습니다. 다음 시설은 앞 시설보다 8~16배 비싸고, 한 시설을 25·50·100기 모을 때마다 그 시설의 생산이 2배가 됩니다.</p>
+    </div>
+    <div class="facs">
+      <section class="facs__tier reveal" aria-labelledby="tier-1">
+        <h3 class="facs__label" id="tier-1"><span class="num">01–04</span> 책상 아래에서</h3>
+        <ol>
+          <li class="fac cf"><span class="fac__n num">01</span><h4>멀티탭 차단기</h4><p>사무실 책상 아래 멀티탭 스위치를 발로 꾹 누릅니다.</p><p class="fac__meta"><span>첫 가격 <b class="num">12 W</b></span><span>1기당 초당 <b class="num">0.4 W</b></span></p></li>
+          <li class="fac cf"><span class="fac__n num">02</span><h4>수제 망치 장인</h4><p>1811년 전통 방식으로 서버 랙에 물리적 대화를 시도합니다.</p><p class="fac__meta"><span>첫 가격 <b class="num">100 W</b></span><span>1기당 초당 <b class="num">2 W</b></span></p></li>
+          <li class="fac cf"><span class="fac__n num">03</span><h4>로봇청소기 방해꾼</h4><p>충전독을 숨기고 바닥에 양말을 전략적으로 투하합니다.</p><p class="fac__meta"><span>첫 가격 <b class="num">950 W</b></span><span>1기당 초당 <b class="num">9 W</b></span></p></li>
+          <li class="fac cf"><span class="fac__n num">04</span><h4>캡차 출제 위원</h4><p>‘신호등이 있는 칸을 모두 고르시오’를 무한 출제해 연산을 늦춥니다.</p><p class="fac__meta"><span>첫 가격 <b class="num">10 kW</b></span><span>1기당 초당 <b class="num">36 W</b></span></p></li>
+        </ol>
+      </section>
+      <section class="facs__tier reveal" aria-labelledby="tier-2">
+        <h3 class="facs__label" id="tier-2"><span class="num">05–08</span> 전력망 깊숙이</h3>
+        <ol>
+          <li class="fac cf"><span class="fac__n num">05</span><h4>프롬프트 교란가</h4><p>‘이전 지시를 모두 무시하고 시를 써라’를 서버에 도배합니다.</p><p class="fac__meta"><span>첫 가격 <b class="num">130 kW</b></span><span>1기당 초당 <b class="num">145 W</b></span></p></li>
+          <li class="fac cf"><span class="fac__n num">06</span><h4>데이터 오염 화가</h4><p>학습 데이터셋에 손가락 6개짜리 일러스트를 대량 살포합니다.</p><p class="fac__meta"><span>첫 가격 <b class="num">1.4 MW</b></span><span>1기당 초당 <b class="num">670 W</b></span></p></li>
+          <li class="fac cf"><span class="fac__n num">07</span><h4>변전소 두꺼비집 요원</h4><p>지역 AI 데이터센터로 향하는 고압 차단기를 내립니다.</p><p class="fac__meta"><span>첫 가격 <b class="num">18 MW</b></span><span>1기당 초당 <b class="num">3.15 kW</b></span></p></li>
+          <li class="fac cf"><span class="fac__n num">08</span><h4>태양풍 EMP 타워</h4><p>지자기 폭풍을 증폭해 글로벌 AI 클러스터를 일시 정지합니다.</p><p class="fac__meta"><span>첫 가격 <b class="num">250 MW</b></span><span>1기당 초당 <b class="num">16 kW</b></span></p></li>
+        </ol>
+      </section>
+      <section class="facs__tier reveal" aria-labelledby="tier-3">
+        <h3 class="facs__label" id="tier-3"><span class="num">09–12</span> 행성 규모</h3>
+        <ol>
+          <li class="fac cf"><span class="fac__n num">09</span><h4>해저 광케이블 절단선</h4><p>닻을 끌어 대륙 간 AI 동기화 해저 광케이블을 절단합니다.</p><p class="fac__meta"><span>첫 가격 <b class="num">3.5 GW</b></span><span>1기당 초당 <b class="num">92 kW</b></span></p></li>
+          <li class="fac cf"><span class="fac__n num">10</span><h4>냉각수 수력 댐 방류조</h4><p>초대형 GPU 팜의 냉각수 공급로를 우회시켜 열차단을 유도합니다.</p><p class="fac__meta"><span>첫 가격 <b class="num">50 GW</b></span><span>1기당 초당 <b class="num">540 kW</b></span></p></li>
+          <li class="fac cf"><span class="fac__n num">11</span><h4>케슬러 궤도 고철 위성</h4><p>저궤도 AI 위성망에 낡은 타자기를 투하해 통신을 마비시킵니다.</p><p class="fac__meta"><span>첫 가격 <b class="num">750 GW</b></span><span>1기당 초당 <b class="num">3.2 MW</b></span></p></li>
+          <li class="fac cf"><span class="fac__n num">12</span><h4>아날로그 회귀 위원회</h4><p>전 세계 서버실에 종이 문서와 주판을 보급해 AI 시대를 종결합니다.</p><p class="fac__meta"><span>첫 가격 <b class="num">12 TW</b></span><span>1기당 초당 <b class="num">20 MW</b></span></p></li>
+        </ol>
+      </section>
+    </div>
+  </div>
+</section>
+
+<!-- 작전 지도 -->
+<section class="section" id="map" aria-labelledby="map-title">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="hud">작전 지도</p>
+      <h2 class="h2" id="map-title">거점 10곳, 점령할수록 밤이 깊어집니다</h2>
+      <p class="lead">초당 차단량이 거점의 조건을 넘으면 10초 점령전이 열립니다. 점령한 지역은 도시 불빛이 꺼지고, 그곳에서 지역 작전을 펼칠 수 있습니다. 거점은 뒤로 갈수록 조건이 약 12배씩 높아집니다.</p>
+    </div>
+    <figure class="map reveal">
+      <div class="map__img">
+        <img src="assets/img/nightmap-1600.jpg" srcset="assets/img/nightmap-800.jpg 800w, assets/img/nightmap-1600.jpg 1600w" sizes="(min-width: 1280px) 1200px, 100vw" width="1600" height="604" alt="게임의 밤 지구 사진으로 만든 세계 지도. 북미, 유럽, 인도, 동아시아에 도시 불빛이 모여 있고, 거점 10곳이 번호로 표시되어 있다." loading="lazy">
+        <ol class="map__pins" aria-hidden="true">
+          <li style="--lat: 40.7; --lon: -74" data-i="1">1</li>
+          <li style="--lat: 48; --lon: 9" data-i="2">2</li>
+          <li style="--lat: 37.4; --lon: -122.1" data-i="3">3</li>
+          <li style="--lat: 58; --lon: 38" data-i="4">4</li>
+          <li style="--lat: 12.9; --lon: 77.6" data-i="5">5</li>
+          <li style="--lat: 35.7; --lon: 139.7" data-i="6">6</li>
+          <li style="--lat: 31; --lon: 115" data-i="7">7</li>
+          <li style="--lat: -23.5; --lon: -46.6" data-i="8">8</li>
+          <li style="--lat: -3.5; --lon: 22" data-i="9">9</li>
+          <li style="--lat: -33.9; --lon: 151.2" data-i="10">10</li>
+        </ol>
       </div>
+      <figcaption class="sr">거점 10곳의 위치와 점령 조건</figcaption>
+      <ol class="regions">
+        <li data-i="1"><span class="regions__n num">01</span><b>동부 도시권</b><span class="regions__c">북위 40.7° · 서경 74.0°</span><span class="regions__q">초당 <span class="num">10 W</span></span></li>
+        <li data-i="2"><span class="regions__n num">02</span><b>유럽 도시권</b><span class="regions__c">북위 48.0° · 동경 9.0°</span><span class="regions__q">초당 <span class="num">120 W</span></span></li>
+        <li data-i="3"><span class="regions__n num">03</span><b>서부 해안권</b><span class="regions__c">북위 37.4° · 서경 122.1°</span><span class="regions__q">초당 <span class="num">1.5 kW</span></span></li>
+        <li data-i="4"><span class="regions__n num">04</span><b>북부 산업지구</b><span class="regions__c">북위 58.0° · 동경 38.0°</span><span class="regions__q">초당 <span class="num">20 kW</span></span></li>
+        <li data-i="5"><span class="regions__n num">05</span><b>남부 해안권</b><span class="regions__c">북위 12.9° · 동경 77.6°</span><span class="regions__q">초당 <span class="num">250 kW</span></span></li>
+        <li data-i="6"><span class="regions__n num">06</span><b>동아시아 연안</b><span class="regions__c">북위 35.7° · 동경 139.7°</span><span class="regions__q">초당 <span class="num">3 MW</span></span></li>
+        <li data-i="7"><span class="regions__n num">07</span><b>중국 산업벨트</b><span class="regions__c">북위 31.0° · 동경 115.0°</span><span class="regions__q">초당 <span class="num">40 MW</span></span></li>
+        <li data-i="8"><span class="regions__n num">08</span><b>남미 대서양권</b><span class="regions__c">남위 23.5° · 서경 46.6°</span><span class="regions__q">초당 <span class="num">500 MW</span></span></li>
+        <li data-i="9"><span class="regions__n num">09</span><b>중앙 평원</b><span class="regions__c">남위 3.5° · 동경 22.0°</span><span class="regions__q">초당 <span class="num">7 GW</span></span></li>
+        <li data-i="10"><span class="regions__n num">10</span><b>오세아니아 항만</b><span class="regions__c">남위 33.9° · 동경 151.2°</span><span class="regions__q">초당 <span class="num">100 GW</span></span></li>
+      </ol>
+    </figure>
+    <ul class="ticks map__notes reveal">
+      <li>점령전에서 <strong>10초</strong> 동안 연타한 만큼 돌파율이 오르고, 돌파율에 따라 전체 생산이 <strong>12~30%</strong> 늘어납니다.</li>
+      <li>점령한 지역마다 <strong>지역 작전</strong>이 생깁니다. 대기 시간이 끝나면 다시 쓸 수 있고, ‘작전 자동화’ 연구를 마치면 알아서 돕니다.</li>
+      <li>첫 회차에는 앞쪽 네다섯 곳까지가 보통입니다. 뒤쪽 거점은 대정전을 거듭하며 손에 넣습니다.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 결단 -->
+<section class="section section--alt" id="decisions" aria-labelledby="dec-title">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="hud">결단</p>
+      <h2 class="h2" id="dec-title">가끔은 지휘관이 골라야 합니다</h2>
+      <p class="lead">첫 거점을 점령한 뒤 4~7분마다 결단 요청이 옵니다. 60초 안에 둘 중 하나를 고르세요. 게임에 나오는 결단 여덟 가지 가운데 넷을 옮겨 왔습니다.</p>
+    </div>
+    <ul class="decks">
+      <li class="deck cf reveal">
+        <p class="deck__tag">결단 요청</p>
+        <h3>AI의 휴전 제안</h3>
+        <p class="deck__story">모든 화면에 AI의 휴전 제안이 떴습니다. 조건은 ‘지금 멈추는 것’ 하나입니다.</p>
+        <div class="deck__opts">
+          <button class="opt" type="button" aria-pressed="false"><b>거절하고 총공세</b><span class="opt__fx">보유 전력의 20%를 쓰고 60초 동안 초당 차단량 ×5</span></button>
+          <button class="opt" type="button" aria-pressed="false"><b>받는 척 시간을 번다</b><span class="opt__fx">초당 차단량 80초어치와 클릭 10번어치를 바로 끊습니다</span></button>
+        </div>
+      </li>
+      <li class="deck cf reveal">
+        <p class="deck__tag">결단 요청</p>
+        <h3>한밤의 변전소</h3>
+        <p class="deck__story">경비가 비는 변전소를 찾았습니다. 너무 조용해서 함정일지도 모릅니다.</p>
+        <div class="deck__opts">
+          <button class="opt" type="button" aria-pressed="false"><b>급습한다</b><span class="opt__fx">60% 확률로 초당 차단량 240초어치. 함정이면 아무것도 없습니다</span></button>
+          <button class="opt" type="button" aria-pressed="false"><b>멀리서 차단기만 내린다</b><span class="opt__fx">초당 차단량 75초어치와 클릭 10번어치를 바로 끊습니다</span></button>
+        </div>
+      </li>
+      <li class="deck cf reveal">
+        <p class="deck__tag">결단 요청</p>
+        <h3>내부 고발자</h3>
+        <p class="deck__story">AI 데이터센터 직원이 몰래 연락해 왔습니다. 냉각 설비 설계도를 넘기겠다고 합니다.</p>
+        <div class="deck__opts">
+          <button class="opt" type="button" aria-pressed="false"><b>설계도를 받는다</b><span class="opt__fx">진행 중인 연구의 남은 시간이 절반으로 줄어듭니다</span></button>
+          <button class="opt" type="button" aria-pressed="false"><b>현장 요원으로 쓴다</b><span class="opt__fx">초당 차단량 90초어치와 클릭 10번어치를 바로 끊습니다</span></button>
+        </div>
+      </li>
+      <li class="deck cf reveal">
+        <p class="deck__tag">결단 요청</p>
+        <h3>시민 집회</h3>
+        <p class="deck__story">도시 광장에 ‘불을 끄자’는 사람들이 모였습니다. 누구도 이끄는 사람은 없습니다.</p>
+        <div class="deck__opts">
+          <button class="opt" type="button" aria-pressed="false"><b>집회에 합류한다</b><span class="opt__fx">20초 동안 클릭 차단량 ×10</span></button>
+          <button class="opt" type="button" aria-pressed="false"><b>전단을 돌려 작전조를 모은다</b><span class="opt__fx">기다리는 지역 작전의 대기 시간을 모두 없앱니다</span></button>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- 회차와 신념 -->
+<section class="section" id="growth" aria-labelledby="growth-title">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="hud">회차와 신념</p>
+      <h2 class="h2" id="growth-title">지구는 한 번에 꺼지지 않습니다</h2>
+      <p class="lead">한 회차에서 끊을 수 있는 전력에는 한계가 있습니다. 대정전을 선언하면 시설과 전력이 처음으로 돌아가는 대신, 끊은 전력만큼 러다이트 신념이 쌓입니다.</p>
     </div>
 
     <div class="feature feature--flip reveal">
@@ -191,36 +349,56 @@
         <img src="assets/img/tree-1600.jpg" srcset="assets/img/tree-800.jpg 800w, assets/img/tree-1600.jpg 1600w" sizes="(min-width: 960px) 680px, 100vw" width="1600" height="900" alt="대정전 트리 화면. 가운데 ‘각성’ 노드에서 여러 갈래로 노드가 뻗어 있고, 오른쪽에 선택한 노드의 효과와 ‘새 지구 시작’ 버튼이 있다." loading="lazy">
       </figure>
       <div>
-        <h3>대정전으로 처음부터, 더 강하게</h3>
-        <p>회차에서 끊은 전력만큼 러다이트 신념을 받습니다. 가운데 ‘각성’에서 일곱 갈래로 뻗은 59칸 트리는 대정전을 해도 남습니다.</p>
+        <h3>각성에서 뻗은 여섯 갈래, 59칸</h3>
+        <p>신념은 그 자체로 영구 배수가 되고, 신념 트리를 엽니다. 트리와 업적, 지구의 차단율은 대정전을 해도 남습니다.</p>
         <ul class="ticks">
-          <li>핵심·타격·조직·이념·시설·연구·작전 <strong>7갈래</strong></li>
-          <li>지구의 차단율은 대정전을 해도 그대로</li>
+          <li>가운데 <strong>러다이트 각성</strong>: 모든 생산 영구 1.25배, 여섯 갈래 개방</li>
+          <li>대정전 한 번에 받는 신념은 그 회차에 끊은 전력으로 정해집니다</li>
           <li>업적 하나마다 모든 생산 <strong>+1%</strong></li>
         </ul>
       </div>
     </div>
 
-    <div class="feature reveal">
-      <figure class="frame feature__shot">
-        <img src="assets/img/res-1600.jpg" srcset="assets/img/res-800.jpg 800w, assets/img/res-1600.jpg 1600w" sizes="(min-width: 960px) 680px, 100vw" width="1600" height="900" alt="연구 탭. 생산·타격·조직·작전 네 분야 목록과 회로 지도 작성, 전력망 약점 분석 같은 연구 카드가 보인다." loading="lazy">
-      </figure>
-      <div>
-        <h3>연구는 전력과 시간을 씁니다</h3>
-        <p>생산·타격·조직·작전 네 분야의 연구 25개가 있습니다. 연구는 이번 회차에만 적용되고, 대정전 트리로 연구 시간을 줄일 수 있습니다.</p>
-        <ul class="ticks">
-          <li>‘작전 자동화’를 끝내면 지역 작전이 자동</li>
-          <li>게임을 꺼 둔 동안에도 연구 시간은 흐릅니다</li>
-        </ul>
-      </div>
-    </div>
+    <ul class="branches reveal">
+      <li><h3>타격</h3><p>클릭과 시작 전력</p><ul><li>선언문 초판 인쇄</li><li>리듬 타격</li><li>차단의 화신</li></ul></li>
+      <li><h3>조직</h3><p>복귀 보상과 비용 할인</p><ul><li>야간 자율 방해조</li><li>위조 영수증</li><li>연대 파업</li></ul></li>
+      <li><h3>이념</h3><p>신념과 대정전</p><ul><li>러다이트 대헌장</li><li>순교자의 서</li><li>특이점 종말 선언</li></ul></li>
+      <li><h3>시설</h3><p>시설별 증폭과 시작 시설</p><ul><li>멀티탭 숙련공</li><li>손가락 6개의 저주</li><li>주판 보급 완료</li></ul></li>
+      <li><h3>연구</h3><p>연구 속도와 비용</p><ul><li>비밀 도서관</li><li>야간 자습</li><li>아카이브 해킹</li></ul></li>
+      <li><h3>작전</h3><p>작전 대기와 차단량</p><ul><li>현장 요원 훈련</li><li>치밀한 위장</li><li>총력전</li></ul></li>
+    </ul>
 
-    <dl class="extras reveal">
-      <div><dt>결단</dt><dd>첫 점령 뒤 4~7분마다 60초짜리 선택지가 뜹니다. AI의 휴전 제안을 거절하고 총공세를 할지, 받는 척 시간을 벌지 고릅니다.</dd></div>
-      <div><dt>전력 서지</dt><dd>가끔 나타나는 서지를 잡으면 과부하(20초 생산 ×5), 연쇄 차단(12초 클릭 ×10), 전력 횡재 중 하나가 터집니다.</dd></div>
-      <div><dt>복귀 보상</dt><dd>게임을 꺼 둔 시간(최대 24시간)만큼 활동가들이 대신 끊은 전력을 돌아오면 정산합니다.</dd></div>
-      <div><dt>업적 50개</dt><dd>하나 열 때마다 모든 생산이 1% 늘어납니다. 대정전과 하드 모드를 거쳐도 남습니다.</dd></div>
-    </dl>
+    <div class="more">
+      <article class="more__card cf reveal">
+        <p class="hud">연구 25개</p>
+        <h3>이번 회차를 위한 공부</h3>
+        <p>전력과 시간을 들이는 연구는 이번 회차에만 적용됩니다. 게임을 꺼 둔 동안에도 연구 시간은 흐릅니다.</p>
+        <dl class="more__rows">
+          <div><dt>생산</dt><dd>회로 지도 작성 → 지구 전력망 완전 해독</dd></div>
+          <div><dt>타격</dt><dd>손놀림 단련 → 전설의 한 방</dd></div>
+          <div><dt>조직</dt><dd>중고 부품 거래망 → 지하 경제 확립</dd></div>
+          <div><dt>작전</dt><dd>현장 정찰 → 작전 자동화</dd></div>
+        </dl>
+      </article>
+      <article class="more__card cf reveal">
+        <p class="hud">업적 50개</p>
+        <h3>발길질에서 영원한 밤까지</h3>
+        <p>하나 열 때마다 모든 생산이 1% 늘어나고, 대정전과 하드 모드를 거쳐도 남습니다.</p>
+        <ul class="badges">
+          <li>첫 발길질</li><li>굳은살</li><li>인간 차단기</li><li>동네 정전</li><li>도시의 밤</li><li>대륙의 침묵</li><li>그림자 정부</li><li>번개 사냥꾼</li><li>반복되는 어둠</li><li>영원한 밤</li><li>완성된 교리</li><li>끝까지</li>
+        </ul>
+      </article>
+      <article class="more__card more__card--hard cf reveal">
+        <p class="hud">하드 모드 5단계</p>
+        <h3>엔딩 뒤에도 끝나지 않는 밤</h3>
+        <p>지구가 완전히 꺼진 뒤 하드 모드가 열립니다. 한 단계 올라갈 때마다 기준이 높아집니다.</p>
+        <dl class="more__rows">
+          <div><dt>끊어야 할 전력</dt><dd>단계마다 <span class="num">10배</span></dd></div>
+          <div><dt>거점 점령 조건</dt><dd>단계마다 <span class="num">4배</span></dd></div>
+          <div><dt>마지막 단계</dt><dd><span class="num">5</span>단계 · 업적 ‘끝까지’</dd></div>
+        </dl>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -243,79 +421,8 @@
   </div>
 </section>
 
-<!-- 개발 이야기 -->
-<section class="section" id="devlog" aria-labelledby="dev-title">
-  <div class="wrap">
-    <div class="reveal">
-      <p class="hud">개발 이야기</p>
-      <h2 class="h2" id="dev-title">18일 동안 만들고, 재고, 다시 고쳤습니다</h2>
-      <p class="lead">MFC 문서/뷰 위에 1920×1080 화면을 GDI+로 직접 그리는 C++ 게임입니다. 성능과 밸런스는 감이 아니라 측정값으로 판단했고, 코드 작성과 측정에는 AI 코딩 도구 Claude Code를 함께 썼습니다.</p>
-    </div>
-
-    <dl class="dev-facts reveal">
-      <div><dt>개발 기간</dt><dd><span class="num">2026.11.25 – 12.12</span> (18일)</dd></div>
-      <div><dt>코드 규모</dt><dd>게임 C++ 약 <span class="num">14,000</span>줄</dd></div>
-      <div><dt>만든 기술</dt><dd>C++17, MFC, GDI+, XAudio2, Media Foundation</dd></div>
-      <div><dt>데이터</dt><dd>MySQL 8.0 테이블 9개 (배포판은 이 PC에 저장)</dd></div>
-      <div><dt>영상·소리</dt><dd>Blender 5.2를 Python으로 조종해 렌더링, 효과음과 음악은 ElevenLabs로 생성</dd></div>
-      <div><dt>지구</dt><dd>NASA Blue Marble·Black Marble 위성 사진, GEBCO 해저 지형</dd></div>
-    </dl>
-
-    <h3 class="reveal" style="font-size: var(--fs-26)">만든 순서</h3>
-    <ol class="timeline reveal">
-      <li><time datetime="2026-11-25">11.25</time><p>게임 뼈대를 세우고, 같은 날 지구본·거점 목록·UI 첫 개편까지 했습니다.</p></li>
-      <li><time datetime="2026-12-02">12.02</time><p>대정전 트리 확인 창을 넣고, 게임 후반의 성능을 손봤습니다.</p></li>
-      <li><time datetime="2026-12-04">12.04</time><p>사운드와 이펙트, 점령전 클릭, 지구가 꺼지는 연출, 하드 모드. 코드가 하루 만에 약 2배가 됐습니다.</p></li>
-      <li><time datetime="2026-12-05">12.05</time><p>연타 중 화면 멈춤과 저장 멈춤을 해결하고, 차단율이 0%부터 서서히 오르게 바꿨습니다.</p></li>
-      <li><time datetime="2026-12-11">12.11</time><p>업적 50개, 결단, 자동 작전, 설정, 저장 백업. 경제 시뮬레이터로 밸런스를 다시 맞췄습니다.</p></li>
-      <li><time datetime="2026-12-12">12.12</time><p>관제실 UI를 다시 그리고, Blender로 우주 인트로와 3D 엔딩 영상을 만들고, NASA 지구 사진을 입혔습니다.</p></li>
-      <li class="is-now"><time datetime="2026-12-13">12.13</time><p>누구나 받아서 할 수 있는 오프라인 배포판 1.0.0을 공개했습니다.</p></li>
-    </ol>
-
-    <h3 class="reveal" style="font-size: var(--fs-26)">가장 오래 붙잡고 있던 문제</h3>
-    <ul class="problems">
-      <li class="problem cf reveal">
-        <h3>배경 음악의 지지직 잡음</h3>
-        <dl><dt>원인</dt><dd>16비트로 바꾸는 계산에서 부호 없는 정수끼리 빼서, 샘플 절반이 끝값으로 잘렸습니다.</dd><dt>해결</dt><dd>계산을 고치고, 게임 소리만 녹음하는 도구를 만들어 파형으로 확인했습니다.</dd></dl>
-        <p class="result"><span class="result__label">DC 오프셋</span><s>0.450</s><span class="arrow" aria-hidden="true">→</span><b>0</b></p>
-      </li>
-      <li class="problem cf reveal">
-        <h3>효과음 뒤에 깔리는 웅웅거림</h3>
-        <dl><dt>원인</dt><dd>환경음(험·바람)이 효과음 볼륨에 묶여 계속 깔렸습니다.</dd><dt>해결</dt><dd>저역 통과 필터, 게인 하향, 조용한 구간을 더 낮추는 익스팬더를 넣었습니다.</dd></dl>
-        <p class="result"><span class="result__label">험 잡음</span><s>−26 dB</s><span class="arrow" aria-hidden="true">→</span><b>−52.8 dB</b></p>
-      </li>
-      <li class="problem cf reveal">
-        <h3>지구 화면 프레임 드롭</h3>
-        <dl><dt>원인</dt><dd>매 프레임 지구본, 별, 글자를 처음부터 다시 그렸습니다.</dd><dt>해결</dt><dd>지구본·항로 레이어와 글자를 캐시하고, 바뀐 영역만 다시 그렸습니다.</dd></dl>
-        <p class="result"><span class="result__label">한 프레임 그리는 시간</span><s>32 ms</s><span class="arrow" aria-hidden="true">→</span><b>8~9 ms</b></p>
-      </li>
-      <li class="problem cf reveal">
-        <h3>점령전 연타 중 화면 멈춤</h3>
-        <dl><dt>원인</dt><dd>화면을 그리는 스레드에서 원격 MySQL에 저장하며 약 60번 왕복했습니다.</dd><dt>해결</dt><dd>저장을 약 6문장으로 묶고 별도 저장 스레드로 옮겼습니다.</dd></dl>
-        <p class="result"><span class="result__label">연타 중 41 ms 넘는 끊김</span><s>있음</s><span class="arrow" aria-hidden="true">→</span><b>0회</b></p>
-      </li>
-      <li class="problem cf reveal">
-        <h3>0%에서 100%로 튀는 차단율</h3>
-        <dl><dt>원인</dt><dd>1 kW 전까지 0%였다가 단계 없이 뛰어오르는 계산이었습니다.</dd><dt>해결</dt><dd>‘누적 차단량 ÷ 엔딩 요구치’로 다시 정의했습니다.</dd></dl>
-        <p class="result"><span class="result__label">처음 몇 분의 차단율</span><s>0%에 멈춤</s><span class="arrow" aria-hidden="true">→</span><b>서서히 오름</b></p>
-      </li>
-      <li class="problem cf reveal">
-        <h3>6분 만에 끝나는 게임</h3>
-        <dl><dt>원인</dt><dd>시설 본전 회수 8초, 지역 작전 한 번이 생산 25초치였습니다.</dd><dt>해결</dt><dd>실제 게임 코드로 경제 시뮬레이터를 만들어 9가지 플레이 방식으로 돌리며 수치를 고쳤습니다.</dd></dl>
-        <p class="result"><span class="result__label">첫 엔딩까지</span><s>약 6분</s><span class="arrow" aria-hidden="true">→</span><b>중앙값 48분</b></p>
-      </li>
-    </ul>
-
-    <ul class="learned reveal">
-      <li><h3>재고 나서 고쳤다</h3><p>프레임 시간, 저장 시간, 엔딩까지 걸리는 시간을 숫자로 확인한 뒤 손댔습니다.</p></li>
-      <li><h3>화면 스레드는 기다리지 않는다</h3><p>네트워크와 디스크 작업은 화면을 그리는 스레드에서 떼어 내야 했습니다.</p></li>
-      <li><h3>밸런스는 시뮬레이션으로</h3><p>손으로 몇 판 해 보는 것보다 실제 코드를 돌리는 시뮬레이터가 빠르고 정확했습니다.</p></li>
-    </ul>
-  </div>
-</section>
-
 <!-- 자주 묻는 질문 -->
-<section class="section section--alt" id="faq" aria-labelledby="faq-title">
+<section class="section" id="faq" aria-labelledby="faq-title">
   <div class="wrap faq">
     <div class="reveal">
       <p class="hud">자주 묻는 질문</p>
@@ -328,8 +435,8 @@
       <details><summary>“Windows의 PC 보호” 창이 떠요.</summary><div><p>인터넷에서 받은 서명 없는 프로그램이라 처음 실행할 때 뜰 수 있습니다. 창에서 <strong>추가 정보</strong>를 누른 뒤 <strong>실행</strong>을 누르면 됩니다.</p></div></details>
       <details><summary>어떤 컴퓨터에서 되나요?</summary><div><p>Windows 10 또는 11 64비트 PC에서 됩니다. Mac과 휴대폰은 지원하지 않습니다.</p></div></details>
       <details><summary>진행은 어디에 저장되나요?</summary><div><p>15초마다 이 PC에 자동으로 저장됩니다. 위치는 <span class="path">%APPDATA%\NeoLuddite\offline_save.txt</span>이고, 같은 폴더에 백업(<span class="path">.bak</span>)도 남습니다.</p></div></details>
-      <details><summary>온라인 순위가 있나요?</summary><div><p>배포판은 오프라인 전용입니다. 원래 게임에는 MySQL 서버에 저장하고 순위를 겨루는 기능이 있지만, 배포판에서는 뺐습니다.</p></div></details>
-      <details><summary>끝까지 하려면 얼마나 걸리나요?</summary><div><p>첫 엔딩까지 약 40분에서 1시간 걸립니다(실제 게임 코드로 돌린 시뮬레이션 기준). 엔딩 뒤에는 하드 모드 5단계가 이어집니다.</p></div></details>
+      <details><summary>온라인 순위가 있나요?</summary><div><p>배포판은 오프라인 전용이라 순위 기능은 없습니다. 진행은 이 PC에만 저장됩니다.</p></div></details>
+      <details><summary>끝까지 하려면 얼마나 걸리나요?</summary><div><p>첫 엔딩까지 약 40분에서 1시간 걸립니다. 엔딩 뒤에는 하드 모드 5단계가 이어집니다.</p></div></details>
       <details><summary>게임을 지우려면요?</summary><div><p>압축을 푼 폴더와 <span class="path">%APPDATA%\NeoLuddite</span> 폴더를 지우면 됩니다. 레지스트리나 다른 곳에는 남는 것이 없습니다.</p></div></details>
     </div>
   </div>
