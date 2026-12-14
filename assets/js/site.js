@@ -1,4 +1,4 @@
-// 네오 러다이트 소개 사이트: 상단 막대, 나타나기, 지구 비교, 결단 고르기, 작전 지도, 엔딩 영상, 페이지 넘기기, 화면 크게 보기
+// 네오 러다이트 소개 사이트: 상단 막대, 배경 음악, 나타나기, 지구 비교, 결단 고르기, 작전 지도, 엔딩 영상, 페이지 넘기기, 화면 크게 보기
 (function () {
   'use strict';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -8,6 +8,85 @@
   var onScroll = function () { top.classList.toggle('is-scrolled', window.scrollY > 8); };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+
+  // 배경 음악: 상단 막대의 음표 단추로 켜고 끈다. 게임과 같은 메인 BGM, 같은 되풀이 구간(audio/music/main.loop).
+  // 브라우저는 방문자가 누르기 전에 소리를 낼 수 없으므로 처음 한 번은 직접 눌러야 한다.
+  // 파일(약 2MB)은 처음 켤 때 받고, 엔딩 영상이 나오는 동안에는 잠시 줄였다가 영상이 멈추면 다시 키운다.
+  var bgmBtn = document.getElementById('bgm-toggle');
+  var AC = window.AudioContext || window.webkitAudioContext;
+  if (bgmBtn && !AC) bgmBtn.hidden = true;
+  if (bgmBtn && AC) {
+    // main.loop: start=415744, end=4255533, xfade=16800 (48kHz 샘플). 끝 0.35초를 시작 앞 0.35초와 겹쳐 이음매를 없앤다.
+    var L_START = 415744 / 48000, L_END = 4255533 / 48000, L_XF = 16800 / 48000, BGM_VOL = 0.4;
+    var actx = null, gain = null, bsrc = null, bbuf = null, loading = false, want = false, videoOn = false, offTimer = 0;
+    var mark = function () {
+      bgmBtn.setAttribute('aria-pressed', String(want));
+      bgmBtn.title = want ? '배경 음악 끄기' : '배경 음악 켜기';
+      bgmBtn.querySelector('use').setAttribute('href', want ? '#i-note' : '#i-note-off');
+    };
+    var bake = function (b) {
+      var sr = b.sampleRate, s = Math.round(L_START * sr), e = Math.min(b.length, Math.round(L_END * sr)), x = Math.round(L_XF * sr);
+      for (var c = 0; c < b.numberOfChannels; c++) {
+        var d = b.getChannelData(c);
+        for (var i = 0; i < x; i++) { var t = i / x; d[e - x + i] = d[e - x + i] * (1 - t) + d[s - x + i] * t; }
+      }
+      return e / sr;
+    };
+    var fade = function (to, sec) {
+      var now = actx.currentTime;
+      gain.gain.cancelScheduledValues(now);
+      gain.gain.setValueAtTime(gain.gain.value, now);
+      gain.gain.linearRampToValueAtTime(to, now + sec);
+    };
+    var apply = function () {
+      var on = want && !videoOn;
+      clearTimeout(offTimer);
+      if (!actx) return;
+      if (on) {
+        if (!bbuf) return;
+        if (!bsrc) {
+          var end = bake(bbuf);
+          bsrc = actx.createBufferSource();
+          bsrc.buffer = bbuf; bsrc.loop = true; bsrc.loopStart = L_START; bsrc.loopEnd = end;
+          bsrc.connect(gain); bsrc.start();
+        }
+        if (actx.state !== 'running') actx.resume();
+        fade(BGM_VOL, 0.6);
+      } else if (actx.state === 'running') {
+        fade(0, 0.3);
+        offTimer = setTimeout(function () { if (!(want && !videoOn)) actx.suspend(); }, 360);
+      }
+    };
+    var fail = function () { loading = false; want = false; bgmBtn.removeAttribute('aria-busy'); mark(); };
+    bgmBtn.addEventListener('click', function () {
+      want = !want; mark();
+      if (!actx) {
+        // 첫 클릭 안에서 만들어야 브라우저가 소리를 허락한다
+        try { actx = new AC(); } catch (err) { fail(); return; }
+        gain = actx.createGain(); gain.gain.value = 0; gain.connect(actx.destination);
+      }
+      if (want && actx.state !== 'running') actx.resume();
+      if (want && !bbuf && !loading) {
+        loading = true; bgmBtn.setAttribute('aria-busy', 'true');
+        fetch('assets/audio/main.mp3').then(function (r) {
+          if (!r.ok) throw new Error(r.status);
+          return r.arrayBuffer();
+        }).then(function (ab) {
+          actx.decodeAudioData(ab, function (b) {
+            bbuf = b; loading = false; bgmBtn.removeAttribute('aria-busy'); apply();
+          }, fail);
+        }).catch(fail);
+        return;
+      }
+      apply();
+    });
+    var endVid = document.getElementById('ending-video');
+    if (endVid) {
+      endVid.addEventListener('play', function () { videoOn = true; apply(); });
+      endVid.addEventListener('pause', function () { videoOn = false; apply(); });
+      endVid.addEventListener('ended', function () { videoOn = false; apply(); });
+    }
+  }
 
   // 나타나기: 화면에 들어오면 한 번만
   var items = document.querySelectorAll('.reveal');

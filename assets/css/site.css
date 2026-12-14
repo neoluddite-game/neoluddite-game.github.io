@@ -105,9 +105,28 @@ ul, ol { margin: 0; padding: 0; }
 @media (min-width: 1100px) { .brand__sub { display: block; } }
 .nav { display: none; }
 .nav ul { display: flex; gap: var(--s5); list-style: none; }
-.nav a { color: var(--mute); text-decoration: none; font-size: var(--fs-15); font-weight: 500; padding: var(--s2) 0; }
+.nav a { color: var(--mute); text-decoration: none; font-size: var(--fs-15); font-weight: 500; padding: var(--s2) 0; white-space: nowrap; }
 .nav a:hover { color: var(--ink); }
-@media (min-width: 860px) { .nav { display: block; } }
+/* 로고·메뉴·음표·다운로드가 한 줄에 다 들어가는 폭부터 메뉴를 보인다 */
+@media (min-width: 940px) { .nav { display: block; } }
+/* 배경 음악 단추: 꺼져 있으면 흐린 음표에 빗금, 켜면 시안 음표 */
+.bgm { --c: 8px; --cf-line: var(--line-2); --cf-fill: transparent; display: inline-grid; place-items: center; flex: none; width: 40px; height: 40px; padding: 0; border: 0; background: none; color: var(--mute); cursor: pointer; }
+.bgm svg { width: 20px; height: 20px; }
+.bgm:hover { --cf-line: var(--cyan); color: var(--cyan); }
+.bgm[aria-pressed="true"] { --cf-line: var(--cyan); --cf-fill: var(--panel-2); color: var(--cyan); }
+.bgm[aria-busy="true"] svg { animation: bgm-wait .9s ease-in-out infinite alternate; }
+@keyframes bgm-wait { to { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .bgm[aria-busy="true"] svg { animation: none; opacity: .6; } }
+/* 휴대폰: 로고·음표·다운로드가 한 줄에 들어가게 간격과 크기를 줄인다 */
+.brand__name { white-space: nowrap; }
+@media (max-width: 479px) {
+  .top__in { gap: var(--s2); }
+  .brand { gap: var(--s2); }
+  .brand svg { width: 30px; height: 30px; }
+  .brand__name { font-size: 1.125rem; }
+  .bgm { width: 36px; height: 36px; }
+  .top .btn--sm.btn--primary { padding: 0 var(--s3); }
+}
 
 /* 히어로 */
 .hero { position: relative; padding: var(--s8) 0 0; overflow: hidden; }
